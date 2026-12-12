@@ -77,6 +77,26 @@ body:has(#cine.chroma) #stage{filter:drop-shadow(5px 0 #ff000088) drop-shadow(-5
 #stage.w1 .pill.bump{animation:pillBump .45s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pillBump{40%{transform:scale(1.25);filter:brightness(1.8)}}
 @media (prefers-reduced-motion: reduce){#cine .speed,#cine .crack,#cine .glitch{display:none}}
+
+.avbtn{position:relative;padding:0;border:0;background:none;cursor:pointer;width:58px;height:58px;flex:none}
+.avbtn img{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;display:block;transition:transform .2s}
+.avbtn:hover img{transform:scale(1.08);box-shadow:0 0 16px #ffd45a}
+.avbtn i,#stage.w1 .pzp .av .aved{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2a1600;font:900 13px/22px Cairo;font-style:normal;text-align:center;box-shadow:0 2px 6px #000a}
+#stage.w1 .pzp .av{position:relative;cursor:pointer;overflow:visible}#stage.w1 .pzp .av img{border-radius:50%}
+#stage.w1 .pzp .av .aved{right:0;bottom:0;opacity:0;transition:opacity .2s}#stage.w1 .pzp .av:hover .aved{opacity:1}
+.avpick{position:absolute;inset:0;z-index:70;background:#05080cdd;display:flex;align-items:center;justify-content:center;animation:apIn .25s ease-out}
+@keyframes apIn{from{opacity:0}}
+.apbox{width:760px;max-height:760px;background:linear-gradient(#1c1208,#0d0905);border:3px solid var(--gold);border-radius:24px;padding:22px 26px;box-shadow:0 30px 80px #000;animation:apPop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes apPop{from{transform:scale(.85);opacity:0}}
+.apbox h3{margin:0 0 16px;text-align:center;font:900 28px Cairo;color:var(--gold)}
+.apgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-height:560px;overflow:auto;padding:6px}
+.apgrid button{aspect-ratio:1;border-radius:50%;border:3px solid #ffffff22;padding:0;background:#000;cursor:pointer;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.apgrid button img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.apgrid button:hover{transform:scale(1.08);border-color:var(--gold)}
+.apgrid button.on{border-color:#7dffb4;box-shadow:0 0 0 3px #7dffb455,0 0 20px #7dffb4}
+.apgrid .apup{border-radius:20px;border:3px dashed var(--gold);background:#2a1a08;color:#ffe9a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Cairo}
+.apgrid .apup span{font-size:34px}.apgrid .apup b{font-size:16px}.apgrid .apup small{font-size:10px;opacity:.7}
+.apx{display:block;margin:18px auto 0;height:46px;padding:0 40px;border-radius:23px;border:0;background:#333;color:#eee;font:800 18px Cairo;cursor:pointer}
 </style>
 </head>
 <body>
@@ -548,8 +568,10 @@ const $=s=>document.querySelector(s), st=$('#stage');
 const AVS=['sniper','guard','s2','s5'], STK=['s1','s2','s3','s4','s5','s6'];
 let uid=0;
 const cfg={n:2,pts:5,diff:'mid',seats:[{name:'أنت',h:1},{name:'أبو فهد',h:0}]};
-try{const v=JSON.parse(localStorage.getItem('rw-cfg')||'null');if(v&&Array.isArray(v.seats)&&v.seats.length>=2){cfg.seats=v.seats.slice(0,2).map(x=>({name:String(x.name||''),h:x.h?1:0}));if(v.pts==5||v.pts==7)cfg.pts=+v.pts;if(['easy','mid','hard'].includes(v.diff))cfg.diff=v.diff}}catch(e){}
-const saveCfg=()=>{try{localStorage.setItem('rw-cfg',JSON.stringify(cfg))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem('rw-cfg')||'null');if(v&&Array.isArray(v.seats)&&v.seats.length>=2){cfg.seats=v.seats.slice(0,2).map(x=>({name:String(x.name||''),h:x.h?1:0,av:(typeof x.av==='string'&&x.av.length<300000&&(/^data:image\//.test(x.av)||/^[a-z0-9_]+$/.test(x.av)))?x.av:''}));if(v.pts==5||v.pts==7)cfg.pts=+v.pts;if(['easy','mid','hard'].includes(v.diff))cfg.diff=v.diff}}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('rw-cfg',JSON.stringify(cfg))}catch(e){try{const c=JSON.parse(JSON.stringify(cfg));c.seats.forEach(x=>{if(x.av&&x.av.startsWith('data:'))x.av=''});localStorage.setItem('rw-cfg',JSON.stringify(c))}catch(_){}}};
+const AVLIST=['enab','zaeem','arada','anwar','mathew','oqab','sniper','guard','soldier','leader','nomad','recon','medic','bomb','mask','s1','s2','s3','s4','s5','s6'];
+const avSrc=(seat,i)=>{const a=seat&&seat.av;if(a&&a.startsWith('data:image/'))return a;if(a&&ART[a])return ART[a];return ART[AVS[i]]};
 const OPTS=[['diff','مستوى الكمبيوتر',[['easy','سهل'],['mid','متوسط'],['hard','صعب']]],['pts','نقاط الفوز',[[5,'5'],[7,'7']]]];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -877,7 +899,7 @@ const PZ=(()=>{
  function start(){
   active=true;tok++;st.classList.add('pz','w1','bn');
   const seats=cfg.seats.slice(0,2);
-  Z={P:seats.map((s,i)=>({name:s.name||('زعيم '+(i+1)),human:!!s.h,av:ART[AVS[i]],arena:[],hand:[],pts:[],st:{att:0,win:0,fail:0,sp:0,def:0}})),
+  Z={P:seats.map((s,i)=>({name:s.name||('زعيم '+(i+1)),human:!!s.h,av:avSrc(s,i),arena:[],hand:[],pts:[],st:{att:0,win:0,fail:0,sp:0,def:0}})),
    piles:{f:buildF(),s:buildS(),r:buildR()},burn:{f:[],s:[],r:[]},cur:0,phase:'setup',setupIdx:0,moves:0,drawn:0,C:null,ui:null,sel:null,picks:[],target:cfg.pts||5,over:false,log:[],hist:[],flip:null};
   Z.humans=Z.P.filter(p=>p.human).length;Z.view=Math.max(0,Z.P.findIndex(p=>p.human));
   Z.P.forEach(P=>{for(let i=0;i<5;i++){let c=draw('f');while(c.kind==='leg'){Z.piles.f.splice(Math.random()*Z.piles.f.length|0,0,c);c=draw('f')}P.arena.push({c,up:false})}
@@ -887,6 +909,7 @@ const PZ=(()=>{
   if(cfg.n!==2)log('ملاحظة: ماتش بونطو للاعبين اثنين فقط — لعب أول مقعدين');
   later2(()=>{FX().phaseWipe('مرحلة التسخين','بدّل مقاتلين من إيدك مع الساحة مجاناً','place');step()},2600);
  }
+ function setAv(i,src){if(!Z||!Z.P[i])return;Z.P[i].av=src;render()}
  function stop(){active=false;tok++;st.classList.remove('pz','w1','bn');delete st.dataset.ph;FX().camZoom(1,10);CAM.reset(0);CINE.clear()}
  function halt(){tok++}
  /* ---- helpers ---- */
@@ -1126,7 +1149,7 @@ const PZ=(()=>{
   const on=i=>actor()===i&&!Z.over;
   const ptsH=p=>`<div class="wpts">${p.pts.map(c=>`<i class="${c.bonus?'bn':''}">${c.bonus?'★':'+'+c.v}</i>`).join('')}${Array.from({length:Math.max(0,Z.target-p.pts.length)},()=>'<i class="e"></i>').join('')}</div>`;
   $('#bnOpp').innerHTML=`<div class="pzp wo ${on(o)?'cur':''}" data-i="${o}">${on(o)?'<span class="crown">👑</span>':''}<div class="av"><img src="${O.av}" alt=""></div><div class="nm">${esc(O.name)}${O.human?'':' 🤖'}</div>${ptsH(O)}<div class="meta"><span class="chip">🂠 ${O.hand.length}</span>${pips(o)}</div>${on(o)&&!O.human?'<div class="think"><i></i><i></i><i></i></div>':''}</div>`;
-  $('#bnMe').innerHTML=`<div class="pzp wm ${on(v)?'cur':''}" data-i="${v}"><div class="av"><img src="${me.av}" alt=""></div><b>${esc(me.name)}</b>${ptsH(me)}<div class="meta"><span class="chip">🂠 ${me.hand.length}</span>${pips(v)}</div></div>`;
+  $('#bnMe').innerHTML=`<div class="pzp wm ${on(v)?'cur':''}" data-i="${v}"><div class="av" data-a="avpick" data-v="${v}" title="غيّر صورتك"><img src="${me.av}" alt=""><i class="aved">✎</i></div><b>${esc(me.name)}</b>${ptsH(me)}<div class="meta"><span class="chip">🂠 ${me.hand.length}</span>${pips(v)}</div></div>`;
   // piles
   const canPile=myAct&&((Z.phase==='draw'&&Z.cur===v)||Z.ui==='draw2');
   $('#bnPiles').innerHTML=`<button class="wdeck f ${canPile?'glow':''}" data-a="bnpile" data-k="f" ${canPile?'':'disabled'}><div class="bk"><i>★</i><span>RW</span></div><span class="lb">مقاتلين</span><span class="ct">${Z.piles.f.length}</span></button>
@@ -1296,7 +1319,7 @@ const PZ=(()=>{
   $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.type==='f'?c.name:SP[c.k].n;
   $('#cardD').innerHTML=c.type==='f'?`<b>${KN[c.kind]}</b>${c.atk?' — هجوم '+c.atk:''}${c.def?' — دفاع '+c.def:''}${c.kind==='all'?'<br>ينفع يتكشف في الهجوم أو الدفاع بقيمة 2':''}${c.ab?'<br>✦ '+c.ab:''}`:`<b>كارت خاص</b> — ${SP[c.k].t}`;
   $('#ovCard').classList.add('show')}
- return{start,stop,halt,ready,act:act2,isBot:i=>!!(Z&&Z.P[i]&&!Z.P[i].human),get active(){return active},who(){return Z?Z.view:0},hist(){return Z?Z.hist:[]}};
+ return{start,stop,halt,ready,setAv,act:act2,isBot:i=>!!(Z&&Z.P[i]&&!Z.P[i].human),get active(){return active},who(){return Z?Z.view:0},hist(){return Z?Z.hist:[]}};
 })();
 /* ---------- المواجهة 1×1 (قانون اللعبة من الفيديو) ---------- */
 const CL=(()=>{
@@ -1336,7 +1359,7 @@ const CL=(()=>{
  /* ---- flow ---- */
  function start(){
   active=true;tok++;st.classList.add('pz','cl');skyline(true);clearInterval(CL_AURA);CL_AURA=setInterval(aura,110);
-  Q={P:cfg.seats.slice(0,2).map((s,i)=>({name:s.name||('لاعب '+(i+1)),human:!!s.h,av:ART[AVS[i]],ground:Array.from({length:5},()=>({c:null,up:false})),hand:[],pts:0,st:{att:0,win:0,def:0,tie:0}})),
+  Q={P:cfg.seats.slice(0,2).map((s,i)=>({name:s.name||('لاعب '+(i+1)),human:!!s.h,av:avSrc(s,i),ground:Array.from({length:5},()=>({c:null,up:false})),hand:[],pts:0,st:{att:0,win:0,def:0,tie:0}})),
    deck:build(),disc:[],att:0,phase:'place',placeIdx:0,placeN:0,sel:[],target:cfg.pts||5,over:false,log:[],hist:[],res:null,round:0,flip:new Map(),slam:new Set(),nums:{}};
   Q.humans=Q.P.filter(p=>p.human).length;Q.view=Math.max(0,Q.P.findIndex(p=>p.human));
   Q.P.forEach(P=>{for(let n=0;n<8;n++)P.hand.push(draw())});
@@ -1526,8 +1549,22 @@ const XM=()=>PZ.active?PZ:CL.active?CL:null;
 /* ---------- input ---------- */
 function setupUI(){
  $('#opts').innerHTML=OPTS.map(([k,l,vs])=>`<div class="opt"><span>${l}</span><div class="seg">${vs.map(([v,t])=>`<button class="${cfg[k]==v?'on':''}" data-a="opt" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('');
- $('#rows').innerHTML=cfg.seats.map((s,i)=>`<div class="row"><img src="${ART[AVS[i]]}" alt=""><input data-i="${i}" value="${esc(s.name)}" maxlength="14" aria-label="اسم اللاعب ${i+1}"><button class="${s.h?'h':''}" data-a="type" data-v="${i}">${s.h?'👤 إنسان':'🤖 كمبيوتر'}</button></div>`).join('');
+ $('#rows').innerHTML=cfg.seats.map((s,i)=>`<div class="row"><button class="avbtn" data-a="avpick" data-v="${i}" aria-label="غيّر صورة اللاعب ${i+1}"><img src="${avSrc(s,i)}" alt=""><i>✎</i></button><input data-i="${i}" value="${esc(s.name)}" maxlength="14" aria-label="اسم اللاعب ${i+1}"><button class="${s.h?'h':''}" data-a="type" data-v="${i}">${s.h?'👤 إنسان':'🤖 كمبيوتر'}</button></div>`).join('');
 }
+let avSeat=0;
+function openAvPick(i){avSeat=i;$('#avPick')?.remove();const cur=cfg.seats[i]?.av||AVS[i];const d=document.createElement('div');d.id='avPick';d.className='avpick';
+ d.innerHTML=`<div class="apbox"><h3>اختر صورة ${esc(cfg.seats[i]?.name||('اللاعب '+(i+1)))}</h3>
+ <div class="apgrid"><button class="apup" data-a="avup"><span>📷</span><b>صورتك</b><small>من الجهاز أو الكاميرا</small></button>
+ ${cfg.seats[i]?.av?.startsWith('data:')?`<button class="on" data-a="avset" data-v="__keep"><img src="${cfg.seats[i].av}" alt=""></button>`:''}
+ ${AVLIST.map(k=>`<button class="${cur===k?'on':''}" data-a="avset" data-v="${k}"><img src="${ART[k]}" alt=""></button>`).join('')}</div>
+ <button class="apx" data-a="avclose">إغلاق</button></div>`;st.appendChild(d);SND.play('pop')}
+function setAv(i,v){if(v!=='__keep'){cfg.seats[i].av=v;saveCfg()}$('#avPick')?.remove();setupUI();
+ if(PZ.active&&typeof PZ.setAv==='function')PZ.setAv(i,avSrc(cfg.seats[i],i));
+ const b=document.querySelector(`.avbtn[data-v="${i}"]`);const q=b&&VFX.rel(b);if(q){VFX.ring(q.cx,q.cy,'#ffd45a',70,.4,3);VFX.burst(q.cx,q.cy,{n:20,speed:5,colors:['#fff','#ffd45a'],life:.5,grav:0,type:'dot'})}SND.play('pop')}
+(()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.id='avFile';f.hidden=true;document.body.appendChild(f);
+ f.addEventListener('change',()=>{const file=f.files&&f.files[0];f.value='';if(!file||!/^image\//.test(file.type))return;const url=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');const m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);setAv(avSeat,c.toDataURL('image/jpeg',.85))};
+  im.onerror=()=>{URL.revokeObjectURL(url);SND.play('error')};im.src=url})})();
 $('#rows').addEventListener('input',e=>{if(e.target.dataset.i!=null){cfg.seats[e.target.dataset.i].name=e.target.value;saveCfg()}});
 st.addEventListener('click',e=>{
  const el=e.target.closest('[data-a]');if(!el)return;
@@ -1548,6 +1585,10 @@ st.addEventListener('click',e=>{
  if(a==='closeLog'){$('#ovLog').classList.remove('show');return}
  if(a==='closeCard'){$('#ovCard').classList.remove('show');return}
  if(a==='type'){const s=cfg.seats[el.dataset.v];s.h=s.h?0:1;saveCfg();setupUI();return}
+ if(a==='avpick'){openAvPick(+el.dataset.v);return}
+ if(a==='avset'){setAv(avSeat,el.dataset.v);return}
+ if(a==='avup'){$('#avFile').click();return}
+ if(a==='avclose'){$('#avPick')?.remove();return}
  if(a==='start'){if(!cfg.seats.some(s=>s.h))cfg.seats[0].h=1;saveCfg();$('#ovSetup').classList.remove('show');CL.stop();PZ.stop();PZ.start();return}
  if(a==='menu'){$('#ovEnd').classList.remove('show');CL.halt();PZ.halt();setupUI();$('#ovSetup').classList.add('show');return}
  if(a==='help'){$('#ovHelp').classList.add('show');return}
