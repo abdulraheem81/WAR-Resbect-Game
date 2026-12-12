@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حرب الاحترام</title>
+<title>Respect War — حرب الاحترام</title>
 <meta name="claude:search" content="Respect War (حرب الاحترام) is an Arabic tactical card battle game for 2 to 4 players on one device, with computer opponents for empty seats. Players draw from character and action decks, deploy soldiers with attack and defense stats, play action cards and attack rivals to drain their respect. It looks like a dark crimson poker table with gold-framed cards and a sticker panel for reactions, rich visual effects (explosions, missile and air-strike animations, screen shake, confetti), special character abilities, critical hits, difficulty settings, a turn timer and end-of-game stats, plus a one-on-one clash mode where each player lays five face-down cards and attack totals are compared against defence totals, a one-on-one Punto (بونطو) match mode where two leaders reveal face-down fighters to attack and defend for respect points, with an original Arabic-flavoured soundtrack and sound effects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%234a0f1c%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23e9b949%22%3E%E2%98%85%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#0b1118"><meta name="description" content="حرب الاحترام — لعبة كروت قتالية عربية لـ 2 إلى 4 لاعبين">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ button{font-family:inherit;cursor:pointer}
 #felt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,#ffffff05 46px 48px);}
 #felt::after{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border:2px solid #e9b94922;border-radius:50%}
 </style>
-<div id="top"><div class="logo">حرب<br>الاحترام</div><div id="score"></div></div>
+<div id="top"><div class="logo rwl">RESPECT<br>WAR</div><div id="score"></div></div>
 <div id="log" data-a="logx" title="سجل المعركة الكامل"></div>
 <button id="menuBtn" data-a="menu">لعبة جديدة</button><button class="snd" id="musBtn" data-a="mus" title="الموسيقى" aria-label="الموسيقى"></button><button class="snd" id="sfxBtn" data-a="sfx" title="المؤثرات الصوتية" aria-label="المؤثرات الصوتية"></button>
 <button id="helpBtn" data-a="help">؟</button>
@@ -345,11 +345,25 @@ button{font-family:inherit;cursor:pointer}
 #stage.cl .bnrow .bc.sel{transform:translateY(-8px)}
 .clsc{font-size:34px;font-weight:900;direction:ltr;letter-spacing:2px}
 </style>
+<style>
+.logo.rwl{font-style:italic;letter-spacing:1px;font-size:28px;direction:ltr;position:relative;padding:4px 34px}
+.logo.rwl::before,.logo.rwl::after{content:"❦";position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:#e9b949;-webkit-text-fill-color:#e9b949;font-style:normal}
+.logo.rwl::before{left:0;transform:translateY(-50%) scaleX(-1)}.logo.rwl::after{right:0}
+#stage.cl .bc.rwc .rw,#stage.cl .bc .rw{left:7px;top:4px;font:italic 900 15px Cairo;color:#ffd45a;text-shadow:0 1px 2px #000;direction:ltr}
+#stage.cl .bc.rwc .tg{font-size:15px}
+#stage.cl .bc.rwc .ba small{font-size:10px;letter-spacing:.5px}
+#stage.cl .bc.rwc .nm{color:#ffe7a8}
+#stage.cl .bc.act{background:linear-gradient(#f3c75a,#8a5a14)}
+#stage.cl .bc.rwb .lr{position:absolute;left:50%;top:50%;width:84px;height:60px;transform:translate(-50%,-58%)}
+#stage.cl .bc.rwb span{left:0;right:0;top:50%;bottom:auto;transform:translateY(-30%);text-align:center;font:italic 900 22px Cairo;color:#ffd45a;direction:ltr}
+#stage.cl .bc.rwb::after{display:none}
+#stage.cl #clTray .mb i{font-size:0}#stage.cl #clTray .mb i::after{content:"RW";font:italic 900 13px Cairo;color:#ffd45a}
+</style>
 <div id="pz"><div id="bnOppA" class="bnrow"></div><div id="bnMid"></div><div id="bnMyA" class="bnrow"></div><div id="bnHint"></div><div id="bnBar"></div><div id="bnHand"></div><div id="bnOpp"></div><div id="bnMe"></div><div id="bnPiles"></div><div id="bnActs"></div></div>
 <canvas id="vfx" width="1600" height="900"></canvas><div id="vign"></div>
 <div id="fx"></div>
 <div class="ov" id="ovSetup"><div class="box">
-<div class="logo" style="font-size:44px;display:inline-block">حرب الاحترام</div>
+<div class="logo rwl" style="font-size:44px;display:inline-block">RESPECT WAR</div>
 
 <div style="font-size:18px">عدد اللاعبين</div>
 <div class="cnt" id="cnt"></div>
@@ -388,9 +402,9 @@ button{font-family:inherit;cursor:pointer}
 </ul>
 <h2 style="font-size:26px">المواجهة (1 ضد 1)</h2>
 <ul>
-<li>كل لاعب ينزّل <b>5 كروت مقلوبة</b> على الأرض من إيده (شخصيات وكروت مهارة).</li>
-<li><b>الهجوم:</b> المهاجم عنده 3 حركات — يكشف حتى 3 كروت: شخصيات + <b>كرت مهارة واحد</b> بحد أقصى. مجموع الهجوم = هجوم الشخصيات + المهارة.</li>
-<li><b>الدفاع:</b> المدافع يكشف كروته (حتى 3) ومجموع الدفاع = دفاع الشخصيات + المهارة.</li>
+<li>كل لاعب ينزّل <b>5 كروت مقلوبة</b> على الأرض من إيده (شخصيات وكروت أكشن).</li>
+<li><b>الهجوم:</b> المهاجم عنده 3 حركات — يكشف حتى 3 كروت: شخصيات + <b>كرت أكشن واحد</b> بحد أقصى. مجموع الهجوم = ATK كل الكروت المكشوفة.</li>
+<li><b>الدفاع:</b> المدافع يكشف كروته (حتى 3) ومجموع الدفاع = DEF كل الكروت المكشوفة.</li>
 <li><b>النتيجة:</b> الدفاع أكبر ← الدفاع صمد ونقطة للمدافع. متساوي ← <b>تعادل</b>. أقل ← الهجوم انتصر ونقطة للمهاجم.</li>
 <li>الكروت المكشوفة تروح للمستعملة، كل لاعب يسحب بدلها وينزّل كروت جديدة، والأدوار تتبدل. أول من يوصل 5 نقاط يكسب.</li>
 </ul>
@@ -1371,20 +1385,13 @@ const CL=(()=>{
  const CH=[
   {name:'عناب',atk:40,def:15,art:'enab',rar:'أسطوري'},{name:'الزعيم',atk:20,def:35,art:'zaeem',rar:'أسطوري'},{name:'أبو عرادة',atk:35,def:20,art:'arada',rar:'أسطوري'},
   {name:'أنور',atk:15,def:35,art:'anwar',rar:'أسطوري'},{name:'ماثيو',atk:25,def:25,art:'mathew',rar:'أسطوري'},{name:'عقاب',atk:35,def:35,art:'oqab',rar:'أسطوري'},
-  {name:'قائد العمليات',atk:20,def:35,art:'leader'},{name:'مقاتل النخبة',atk:25,def:30,art:'nomad'},{name:'جندي هجومي',atk:40,def:15,art:'soldier'},
-  {name:'وحدة الاستطلاع',atk:15,def:20,art:'recon'},{name:'القناص',atk:35,def:10,art:'sniper'},{name:'الحارس الشخصي',atk:10,def:40,art:'guard'}];
+  {name:'قائد العمليات',atk:20,def:35,art:'leader',tag:'القائد'},{name:'مقاتل النخبة',atk:25,def:30,art:'nomad',tag:'رحالة'},{name:'جندي هجومي',atk:40,def:15,art:'soldier',tag:'جندي'},
+  {name:'وحدة الاستطلاع',atk:10,def:15,art:'recon',tag:'استطلاع'},{name:'القناص',atk:35,def:10,art:'sniper',tag:'قناص'},{name:'الحارس الشخصي',atk:10,def:40,art:'guard',tag:'حارس'}];
  const SK={
-  ammo:{n:'ذخيرة خارقة',c:4,a:15,d:0,t:'+15 للهجوم'},
-  armor:{n:'بدلة واقية',c:4,a:0,d:15,t:'+15 للدفاع'},
-  boost:{n:'تعزيزات',c:4,a:10,d:10,t:'+10 للهجوم أو الدفاع'},
-  sniper:{n:'طلقة قناص',c:2,a:0,d:0,t:'في الهجوم: −10 من دفاع الخصم',red:'def'},
-  ambush:{n:'كمين',c:2,a:0,d:0,t:'في الدفاع: −10 من هجوم الخصم',red:'atk'},
-  air:{n:'غارة جوية',c:2,a:20,d:0,t:'+20 للهجوم'},
-  fort:{n:'تحصين',c:2,a:0,d:20,t:'+20 للدفاع'}};
- const SIC={ammo:'<g>'+[24,42,60].map(x=>`<path d="M${x} 40q8-22 16 0v42h-16z"/>`).join('')+'</g>',armor:'<path d="M50 8l34 12v26c0 22-15 38-34 46C31 84 16 68 16 46V20z"/>',boost:'<path d="M58 6L18 56h26l-8 38 46-56H54z"/>',
-  sniper:'<circle cx="50" cy="50" r="30" fill="none" stroke="#ffd45a" stroke-width="7"/><path d="M50 8v28M50 64v28M8 50h28M64 50h28" stroke="#ffd45a" stroke-width="7"/>',
-  ambush:'<path fill="none" stroke="#ffd45a" stroke-width="6" d="M14 60a36 36 0 0 0 72 0z"/><path d="M18 60l6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14z"/>',
-  air:'<path d="M50 12c4 0 6 6 6 14v14l30 16v8l-30-8v16l9 7v6l-15-4-15 4v-6l9-7V56l-30 8v-8l30-16V26c0-8 2-14 6-14z"/>',fort:'<path d="M14 88V34h14v12h12V34h20v12h12V34h14v54z"/>'};
+  bomb:{n:'عبوة ناسفة',tag:'مفجر',atk:15,def:10,art:'bomb',c:6},
+  mask:{n:'بدلة واقية',tag:'وقاية',atk:10,def:20,art:'mask',c:6},
+  medic:{n:'إمداد طبي',tag:'دعم',atk:5,def:15,art:'medic',c:6}};
+ const LAUREL='<svg class="lr" viewBox="0 0 100 70" aria-hidden="true"><g fill="#e9b949">'+[0,1,2,3,4,5].map(i=>{const t=i/5,x=30-16*Math.sin(t*2.6),y=60-t*44;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4" ry="9" transform="rotate(${(-30+t*40).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(100-x).toFixed(1)}" cy="${y.toFixed(1)}" rx="4" ry="9" transform="rotate(${(30-t*40).toFixed(0)} ${(100-x).toFixed(1)} ${y.toFixed(1)})"/>`}).join('')+'<path d="M50 4l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></g></svg>';
  let Q=null,active=false,tok=0,skyURL=null;
  function skyline(on){const f=document.getElementById('felt');if(!on){f.style.backgroundImage='';return}
   if(!skyURL){const c=document.createElement('canvas');c.width=1140;c.height=570;const x=c.getContext('2d');
@@ -1403,7 +1410,7 @@ const CL=(()=>{
   f.style.backgroundImage=`radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(20,2,6,.75) 100%),url(${skyURL})`;f.style.backgroundSize='cover'}
  const later2=(f,ms)=>{const T=tok;setTimeout(()=>{if(T===tok&&active)f()},ms)};
  const opp=i=>1-i;
- function build(){const d=[];CH.forEach(c=>{for(let i=0;i<3;i++)d.push({type:'f',...c,uid:++uid})});for(const k in SK)for(let i=0;i<SK[k].c;i++)d.push({type:'s',k,uid:++uid});return shuf(d)}
+ function build(){const d=[];CH.forEach(c=>{for(let i=0;i<3;i++)d.push({type:'f',...c,uid:++uid})});for(const k in SK)for(let i=0;i<SK[k].c;i++)d.push({type:'s',k,name:SK[k].n,tag:SK[k].tag,atk:SK[k].atk,def:SK[k].def,art:SK[k].art,uid:++uid});return shuf(d)}
  function draw(){if(!Q.deck.length&&Q.disc.length){Q.deck=shuf(Q.disc);Q.disc=[];log('🔄 الكروت المستعملة اتخلطت ورجعت للرزمة')}return Q.deck.pop()||null}
  function log(t){Q.hist.push(t);Q.log.push(t);if(Q.log.length>3)Q.log.shift();$('#log').innerHTML=Q.log.map(x=>`<div>${esc(x)}</div>`).join('')}
  /* ---- flow ---- */
@@ -1435,16 +1442,14 @@ const CL=(()=>{
   Q.placeN=(Q.placeN||0)+1;if(Q.placeN<2){Q.placeIdx=opp(Q.placeIdx);step();return}
   Q.placeN=0;
   Q.round++;Q.phase='attack';Q.sel=[];
-  VFX.banner('هجوم '+Q.P[Q.att].name,'اكشف حتى 3 كروت: شخصيات + كرت مهارة واحد');SND.play('turn');
+  VFX.banner('هجوم '+Q.P[Q.att].name,'اكشف حتى 3 كروت: شخصيات + كرت أكشن واحد');SND.play('turn');
   step();
  }
  /* ---- scoring ---- */
  const cards=(i,list)=>list.map(k=>Q.P[i].ground[k].c);
- function sideTotal(i,list,mode){let t=0;for(const c of cards(i,list)){if(c.type==='f')t+=mode==='att'?c.atk:c.def;else t+=mode==='att'?SK[c.k].a:SK[c.k].d}return t}
+ function sideTotal(i,list,mode){let t=0;for(const c of cards(i,list)){t+=mode==='att'?c.atk:c.def}return t}
  function totals(attL,defL){
   const a=Q.att,d=opp(a);let A=sideTotal(a,attL,'att'),D=sideTotal(d,defL||[],'def');
-  if(defL&&cards(d,defL).some(c=>c.type==='s'&&SK[c.k].red==='atk'))A=Math.max(0,A-10);
-  if(cards(a,attL).some(c=>c.type==='s'&&SK[c.k].red==='def'))D=Math.max(0,D-10);
   return{A,D};
  }
  function validPick(i,list){const cs=cards(i,list);return list.length>=1&&list.length<=3&&cs.filter(c=>c.type==='s').length<=1&&cs.some(c=>c.type==='f')}
@@ -1480,7 +1485,7 @@ const CL=(()=>{
  /* ---- bot ---- */
  function combos(i){const g=Q.P[i].ground,idx=g.map((s,k)=>k).filter(k=>g[k].c&&!g[k].up),out=[];
   const rec=(st,cur)=>{if(cur.length&&validPick(i,cur))out.push(cur.slice());if(cur.length===3)return;for(let j=st;j<idx.length;j++){cur.push(idx[j]);rec(j+1,cur);cur.pop()}};rec(0,[]);return out}
- const cval=c=>c.type==='f'?Math.max(c.atk,c.def)+Math.min(c.atk,c.def)*.3:18;
+ const cval=c=>Math.max(c.atk,c.def)+Math.min(c.atk,c.def)*.3;
  function bot(i){
   if(!active||Q.over)return;const P=Q.P[i],D=cfg.diff;
   if(Q.phase==='place'){
@@ -1506,10 +1511,10 @@ const CL=(()=>{
  const slotEl=(o,k)=>$(`.bnslot[data-o="${o}"][data-i="${k}"]`);
  function cHTML(c,o={}){
   const at=o.attr||'';
-  if(o.back)return `<div class="bc back" ${at}><i>★</i><span>ح ا</span></div>`;
-  if(c.type==='f')return `<div class="bc f ${c.rar?'k-leg':''} ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''}" data-u="${c.uid}" ${at}><div class="art"><img src="${ART[c.art]}" alt=""></div><span class="tg">${c.rar||'شخصية'}</span><span class="ba a"><small>هجوم</small>${c.atk}</span><span class="ba d"><small>دفاع</small>${c.def}</span><div class="nm">${c.name}</div>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
-  return `<div class="bc s ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''}" data-u="${c.uid}" ${at}><div class="ic"><svg viewBox="0 0 100 100" fill="#ffd45a" aria-hidden="true">${SIC[c.k]}</svg></div><span class="tg">مهارة</span><div class="tx">${SK[c.k].t}</div><div class="nm">${SK[c.k].n}</div>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
+  if(o.back)return `<div class="bc back rwb" ${at}>${LAUREL}<span>RW</span></div>`;
+  return `<div class="bc f rwc ${c.type==='s'?'act':''} ${c.rar?'k-leg':''} ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''}" data-u="${c.uid}" ${at}><div class="art"><img src="${ART[c.art]}" alt=""></div><span class="rw">RW</span><span class="tg">${c.tag||c.rar||'شخصية'}</span><span class="ba a"><small>ATK</small>${c.atk}</span><span class="ba d"><small>DEF</small>${c.def}</span><div class="nm">${c.name}</div>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
  }
+
  function panel(i){const P=Q.P[i],on=actor()===i&&!Q.over;
   return `<div class="pzp ${i===Q.view?'m':'o'} ${on?'cur':''}" data-i="${i}"><img src="${P.av}" alt=""><div class="nm">${esc(P.name)}${P.human?'':' 🤖'}</div><div class="hc">${i===Q.att?'⚔️ المهاجم':'🛡 المدافع'} • 🂠 ${P.hand.length}</div>
   <div class="pts">${Array.from({length:Q.target},(_,n)=>`<i class="${n<P.pts?'':'e'}">${n<P.pts?'★':''}</i>`).join('')}</div></div>`}
@@ -1541,7 +1546,7 @@ const CL=(()=>{
   else if(Q.phase==='result')hint='حساب الهجوم والدفاع...';
   else if(!myAct)hint=`${esc(Q.P[a].name)} ${Q.phase==='defend'?'بيدافع...':Q.phase==='attack'?'بيجهّز الهجوم...':'بينزّل كروته...'}`;
   else if(Q.phase==='place'){hint=empty(me)?`اختر ${empty(me)} كروت من إيدك وانزلهم على الأرض مقلوبين (اضغط على الكارت)`:'كروتك جاهزة على الأرض — اضغط «تم»';btns=`<button data-a="clplaced">تم</button><button class="end" data-a="clauto">توزيع تلقائي</button>`}
-  else if(Q.phase==='attack'){hint=`اختر حتى 3 كروت من أرضك (شخصيات + كرت مهارة واحد بحد أقصى) — مختار ${Q.sel.length}/3`;btns=`<button data-a="clgo" ${validPick(v,Q.sel)?'':'disabled'}>هجوم</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
+  else if(Q.phase==='attack'){hint=`اختر حتى 3 كروت من أرضك (شخصيات + كرت أكشن واحد بحد أقصى) — مختار ${Q.sel.length}/3`;btns=`<button data-a="clgo" ${validPick(v,Q.sel)?'':'disabled'}>هجوم</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
   else if(Q.phase==='defend'){const t=totals(Q.attL,Q.sel);hint=`هجوم الخصم ${t.A} — اختر كروت دفاعك (حتى 3) — دفاعك ${Q.sel.length?t.D:0}`;btns=`<button data-a="clgo" ${Q.sel.length===0||validPick(v,Q.sel)?'':'disabled'}>${Q.sel.length?'دفاع':'استسلام'}</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
   $('#bnHint').textContent=hint;$('#bnActs').innerHTML=btns;$('#bnBar').style.display='none';
   $('#score').innerHTML=`<span class="clsc" title="${esc(me.name)} — ${esc(O.name)} • أول من يوصل ${Q.target}">${me.pts} — ${O.pts}</span>`;
@@ -1560,8 +1565,8 @@ const CL=(()=>{
  }
  function detail(u){if(!Q)return null;const v=Q.view;for(const c of [...Q.P[v].hand,...Q.P[v].ground.map(s=>s.c),...Q.P[opp(v)].ground.filter(s=>s.up).map(s=>s.c)])if(c&&c.uid===u)return c;return null}
  st.addEventListener('contextmenu',e=>{const el=e.target.closest('.bc[data-u]');if(!el||!active)return;e.preventDefault();const c=detail(+el.dataset.u);if(!c)return;
-  $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.type==='f'?c.name:SK[c.k].n;
-  $('#cardD').innerHTML=c.type==='f'?`<b>شخصية</b> — هجوم ${c.atk} • دفاع ${c.def}<br>في الهجوم يتحسب الهجوم، وفي الدفاع يتحسب الدفاع`:`<b>كرت مهارة</b> — ${SK[c.k].t}`;$('#ovCard').classList.add('show')});
+  $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.name;
+  $('#cardD').innerHTML=`<b>${c.type==='f'?'شخصية':'أكشن'} — ${c.tag||''}</b><br>ATK ${c.atk} • DEF ${c.def}<br>في الهجوم يتحسب ATK، وفي الدفاع يتحسب DEF`;$('#ovCard').classList.add('show')});
  return{start,stop,halt,ready,act,get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
 })();
 const XM=()=>PZ.active?PZ:CL.active?CL:null;
