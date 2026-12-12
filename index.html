@@ -794,7 +794,7 @@ function fxNow(i,text,cls=''){
 function sticker(i,k){
  const s=seatEl(i);if(!s)return;
  const b=document.createElement('div');b.className='bubble';b.innerHTML=`<img src="${ART[STK[k]]}" alt="">`;
- b.style.left=(s.classList.contains('pzp')&&s.offsetLeft>800?s.offsetLeft-160:s.offsetLeft+10)+'px';b.style.top=Math.max(10,s.offsetTop-110)+'px';
+ b.style.left=(s.classList.contains('pzp')&&s.offsetLeft>800?s.offsetLeft-160:s.offsetLeft+10)+'px';b.style.top=(s.offsetTop<200?s.offsetTop+128:Math.max(10,s.offsetTop-110))+'px';
  $('#fx').appendChild(b);setTimeout(()=>b.remove(),2500);SND.play('pop');
 }
 function hurtChar(i,n,src=G.cur){
@@ -1408,7 +1408,7 @@ const PZ=(()=>{
   $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.type==='f'?c.name:SP[c.k].n;
   $('#cardD').innerHTML=c.type==='f'?`<b>${KN[c.kind]}</b>${c.atk?' — هجوم '+c.atk:''}${c.def?' — دفاع '+c.def:''}${c.kind==='all'?'<br>ينفع يتكشف في الهجوم أو الدفاع بقيمة 2':''}${c.ab?'<br>✦ '+c.ab:''}`:`<b>كارت خاص</b> — ${SP[c.k].t}`;
   $('#ovCard').classList.add('show')}
- return{start,stop,halt,ready,act:act2,get active(){return active},who(){return Z?Z.view:0},hist(){return Z?Z.hist:[]}};
+ return{start,stop,halt,ready,act:act2,isBot:i=>!!(Z&&Z.P[i]&&!Z.P[i].human),get active(){return active},who(){return Z?Z.view:0},hist(){return Z?Z.hist:[]}};
 })();
 /* ---------- المواجهة 1×1 (قانون اللعبة من الفيديو) ---------- */
 const CL=(()=>{
@@ -1605,7 +1605,7 @@ const CL=(()=>{
  st.addEventListener('contextmenu',e=>{const el=e.target.closest('.bc[data-u]');if(!el||!active)return;e.preventDefault();const c=detail(+el.dataset.u);if(!c)return;
   $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.name;
   $('#cardD').innerHTML=`<b>${c.type==='f'?'شخصية':'أكشن'} — ${c.tag||''}</b><br>ATK ${c.atk} • DEF ${c.def}<br>في الهجوم يتحسب ATK، وفي الدفاع يتحسب DEF`;$('#ovCard').classList.add('show')});
- return{start,stop,halt,ready,act,get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
+ return{start,stop,halt,ready,act,isBot:i=>!!(Q&&Q.P[i]&&!Q.P[i].human),get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
 })();
 const XM=()=>PZ.active?PZ:CL.active?CL:null;
 /* ---------- input ---------- */
@@ -1640,9 +1640,13 @@ st.addEventListener('click',e=>{
  if(a==='closeHelp'){$('#ovHelp').classList.remove('show');return}
  if(a==='next'){$('#ovEnd').classList.remove('show');newRound();return}
  if(a==='ready'){$('#ovPass').classList.remove('show');G.viewer=G.cur;G.busy=false;if(P().hand.length>=HAND)G.phase='main';startTimer();render();return}
+ if(a==='stk'){const v=+el.dataset.v;let who,bots=[];
+  if(XM()){who=XM().who();bots=[1-who]}else if(G){who=G.players[G.viewer].human?G.viewer:G.cur;bots=G.players.map((p,i)=>i).filter(i=>!G.players[i].human&&!G.players[i].out)}else return;
+  if(Date.now()-(window.__stkT||0)<700)return;window.__stkT=Date.now();
+  sticker(who,v);
+  if(bots.length&&Math.random()<.45){const bi=bots[Math.random()*bots.length|0];if(XM()&&!XM().isBot(bi))return;setTimeout(()=>sticker(bi,[0,1,3,4][Math.random()*4|0]),1100+Math.random()*700)}
+  return}
  if(!G)return;
- if(a==='stk'&&XM()){sticker(XM().who(),+el.dataset.v);return}
- if(a==='stk'){const who=G.players[G.viewer].human?G.viewer:G.cur;sticker(who,+el.dataset.v);return}
  const p=P(),myTurn=p.human&&!G.busy&&G.viewer===G.cur&&!G.roundOver;
  if(!myTurn)return;
  if(a==='drawC'||a==='drawA'){if(G.phase!=='draw')return;const c=draw(a==='drawC'?'c':'a');if(c){p.hand.push(c);G.sel=c.uid;SND.play('draw');VFX.cardFly(el,$('#hand'))}G.phase='main';render();return}
