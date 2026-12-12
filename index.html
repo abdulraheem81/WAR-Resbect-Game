@@ -126,6 +126,16 @@ body:has(#cine.chroma) #stage{filter:drop-shadow(5px 0 #ff000088) drop-shadow(-5
 #chatBtn{position:absolute;left:40px;top:790px;width:76px;height:76px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 35% 30%,#2a5a44,#0b1d16);font-size:36px;cursor:pointer;z-index:41;box-shadow:0 8px 22px #000a;transition:transform .2s}
 #chatBtn:hover{transform:scale(1.08)}#chatBtn.on{transform:scale(.92);background:radial-gradient(circle at 35% 30%,#ffd45a,#c97a00)}
 #stage.w1 .wdeck.r .bk i{font-size:44px}
+
+/* side column: player boxes + respect pile off the table */
+#stage.w1 .pzp.wo{left:12px!important;top:108px!important;width:196px!important}
+#stage.w1 .pzp.wm{left:12px!important;top:636px!important;width:196px!important;padding:10px!important;border-radius:16px!important;background:#0d0d14cc!important;border:2px solid #ffffff18!important}
+#stage.w1 .pzp.wm.cur{border-color:var(--gold)!important}
+#stage.w1 .wdeck.r{left:22px!important;top:370px!important;width:176px!important;height:200px!important}
+#stage.w1 .wdeck.r .bk{flex-direction:column!important}
+#stage.w1 .wdeck.r .bk i{font-size:60px!important}
+#chatBtn{left:240px;top:796px}
+#stickers{left:236px!important;bottom:122px}
 </style>
 </head>
 <body>
@@ -844,7 +854,7 @@ function seatEl(i){return document.querySelector(`.pzp[data-i="${i}"]`)}
 function sticker(i,k){
  const s=seatEl(i);if(!s)return;
  const b=document.createElement('div');b.className='bubble';b.innerHTML=`<img src="${ART[STK[k]]}" alt="">`;
- b.style.left=(s.classList.contains('pzp')&&s.offsetLeft>800?s.offsetLeft-160:s.offsetLeft+10)+'px';b.style.top=(s.offsetTop<200?s.offsetTop+128:Math.max(10,s.offsetTop-110))+'px';
+ if(s.classList.contains('pzp')&&s.offsetLeft<220){b.style.left=(s.offsetLeft+s.offsetWidth+12)+'px';b.style.top=(s.offsetTop+20)+'px'}else{b.style.left=(s.classList.contains('pzp')&&s.offsetLeft>800?s.offsetLeft-160:s.offsetLeft+10)+'px';b.style.top=(s.offsetTop<200?s.offsetTop+128:Math.max(10,s.offsetTop-110))+'px'}
  $('#fx').appendChild(b);setTimeout(()=>b.remove(),2500);SND.play('pop');
 }
 const FX=()=>CL.fx;
