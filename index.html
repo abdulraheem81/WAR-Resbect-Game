@@ -295,6 +295,56 @@ button{font-family:inherit;cursor:pointer}
 #bnActs button.end{height:54px;font-size:20px;background:linear-gradient(#3a4a60,#1e2838);color:#fff;box-shadow:0 5px 0 #0c121a}
 #bnActs button:disabled{opacity:.4;cursor:not-allowed}
 </style>
+<style>
+#stage.cl #bnOppA,#stage.cl #bnMyA{left:455px;width:862px;gap:40px}
+#stage.cl #bnOppA{top:165px}#stage.cl #bnMyA{top:448px}
+#stage.cl .bnrow .bc,#stage.cl .bnrow .slotE{width:140px;height:190px}
+#stage.cl .bc .art{height:142px}#stage.cl .bc .nm{height:40px;font-size:15px}
+#stage.cl .bc .ba{bottom:44px;width:52px;height:38px;font-size:20px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);border:0}
+#stage.cl .bc .tg{font-size:14px}#stage.cl .bc.s .ic{height:98px}#stage.cl .bc.s .ic svg{width:66px;height:66px}#stage.cl .bc.s .tx{top:102px;font-size:12px}
+#stage.cl .slotE{border:2px solid #c8892b88;background:#0007;box-shadow:inset 0 0 20px #000}
+#stage.cl .bc.back{background:linear-gradient(135deg,#f6d36a,#8a5a14 35%,#f6d36a 55%,#8a5a14)}
+#stage.cl .bc.back::before{background:radial-gradient(circle at 50% 45%,#232323,#050505 70%)}
+#stage.cl .bc.back i{bottom:46px;font-size:26px}#stage.cl .bc.back span{bottom:66px;font-size:26px}
+#stage.cl .bc.back::after{content:"";position:absolute;left:50%;top:44%;width:76px;height:76px;margin:-38px;border-radius:50%;border:3px double #e9b949;opacity:.8}
+#stage.cl .bnslot.used .bc{opacity:1}
+#stage.cl .bnslot.ina .bc{box-shadow:0 0 0 3px #ff8a2a,0 0 30px #ff6a1a}
+#stage.cl .bnslot.ind .bc{box-shadow:0 0 0 3px #b06cff,0 0 30px #8c3cf0}
+#stage.cl #bnMid{left:640px;top:374px;width:492px;height:58px;gap:14px;flex-wrap:nowrap}
+#stage.cl #bnMid .side{flex-direction:row;align-items:center;gap:10px;height:52px;min-width:200px;padding:0 20px;border-radius:30px;border:2px solid var(--gold)}
+#stage.cl #bnMid .side svg{width:34px;height:34px}#stage.cl #bnMid .side small{font-size:22px;font-weight:900;opacity:1}#stage.cl #bnMid .side b{font-size:34px}
+#stage.cl #bnMid .side.def{background:linear-gradient(#123a7a,#071a3a)}#stage.cl #bnMid .side.att{background:linear-gradient(#7a1220,#33060c)}
+#stage.cl #bnMid .crown{font-size:34px;color:var(--gold);text-shadow:0 0 12px #e9b949}
+#stage.cl #bnHint{top:646px}
+#stage.cl #bnHand{left:470px;top:700px;width:930px;height:200px;align-items:center;padding:0 20px;background:linear-gradient(#7a4520,#3b210b);border:4px solid #a8742c;border-radius:26px 26px 0 0;box-shadow:inset 0 6px 16px #0008,0 -4px 20px #000a}
+#stage.cl #bnHand .bc{width:138px;height:182px}#stage.cl #bnHand .bc .art{height:134px}#stage.cl #bnHand .bc.s .ic{height:92px}#stage.cl #bnHand .bc.s .tx{top:96px}#stage.cl #bnHand .bc:hover{transform:translateY(-8px)}#stage.cl #bnHand .bc+.bc{margin-inline-start:var(--m,18px)}
+#stage.cl .pzp.clo,#stage.cl .pzp.clm{display:block;padding:0;border:0;background:none;width:auto}
+#stage.cl .pzp.clo{left:605px;top:16px}#stage.cl .pzp.clm{left:244px;top:738px}
+#stage.cl .pzp.clo img,#stage.cl .pzp.clm img{width:100px;height:100px;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 3px #3a2508,0 8px 20px #000;display:block;grid-row:auto}
+#stage.cl .pzp.clm img{width:120px;height:120px}
+#stage.cl .pzp.cur img{box-shadow:0 0 0 3px #3a2508,0 0 28px #ffd45a,0 0 50px #e9b949}
+#stage.cl .pzp .cn{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:900;background:#000c;border:1px solid #e9b94988;border-radius:10px;padding:0 8px}
+#stage.cl .pzp .rl{position:absolute;right:-6px;top:-4px;font-size:22px}
+#stage.cl #clTray{position:absolute;left:740px;top:14px;width:360px;height:96px;display:flex;gap:8px;justify-content:center;align-items:center;padding:0 12px;background:linear-gradient(#7a4520,#3b210b);border:3px solid #a8742c;border-radius:0 0 18px 18px;box-shadow:0 6px 16px #000a}
+#stage.cl #clTray .mb{width:60px;height:78px;flex:none;margin-inline-start:-18px;border-radius:6px;background:linear-gradient(135deg,#f6d36a,#8a5a14 40%,#f6d36a 60%,#8a5a14);padding:3px}#stage.cl #clTray .mb:first-child{margin:0}
+#stage.cl #clTray .mb i{display:grid;place-items:center;width:100%;height:100%;border-radius:4px;background:radial-gradient(circle,#222,#050505);color:var(--gold);font-style:normal;font-size:18px}
+#stage.cl .clCnt{position:absolute;height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--gold);background:#120c06;display:flex;align-items:center;font-size:22px;font-weight:900;color:#fff}
+#stage.cl .clCnt.o{left:1112px;top:38px}#stage.cl .clCnt.m{left:378px;top:778px}
+#stage.cl #bnPiles{left:0;top:0;width:0;display:block}
+#stage.cl .cldeck{position:absolute;width:132px;height:170px;border-radius:14px;border:3px solid #7db8ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:rotate(-8deg);box-shadow:4px 4px 0 #ccc,8px 8px 0 #999,12px 12px 0 #777,0 14px 26px #000}
+#stage.cl .cldeck.f{left:1412px;top:205px;background:radial-gradient(circle,#1d4f9a,#071a3a)}
+#stage.cl .cldeck.s{left:1436px;top:398px;border-color:#c792ff;background:radial-gradient(circle,#6a2ac8,#1e0a40)}
+#stage.cl .cldeck svg{width:70px;height:70px}#stage.cl .cldeck b{font-size:22px;font-weight:900}#stage.cl .cldeck em{font-style:normal;font-size:15px;color:var(--gold);font-weight:900}
+#stage.cl #clTrash{position:absolute;left:276px;top:352px;width:138px;height:184px;border-radius:12px;border:3px solid #c8892b;background:radial-gradient(circle,#1a1a1a,#050505);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #000}
+#stage.cl #clTrash svg{width:58px;height:58px}#stage.cl #clTrash b{font-size:15px;font-weight:900;text-align:center}#stage.cl #clTrash em{font-style:normal;color:var(--gold);font-weight:900}
+#stage.cl #bnActs{left:1414px;top:700px;width:178px;gap:10px}
+#stage.cl #bnActs button{height:96px;font-size:40px;border-radius:48px}
+#stage.cl #bnActs button.end{height:48px;font-size:17px}
+#stage.cl #bnOpp,#stage.cl #bnMe{position:static}
+#stage.cl #log{display:none}
+#stage.cl .bnrow .bc.sel{transform:translateY(-8px)}
+.clsc{font-size:34px;font-weight:900;direction:ltr;letter-spacing:2px}
+</style>
 <div id="pz"><div id="bnOppA" class="bnrow"></div><div id="bnMid"></div><div id="bnMyA" class="bnrow"></div><div id="bnHint"></div><div id="bnBar"></div><div id="bnHand"></div><div id="bnOpp"></div><div id="bnMe"></div><div id="bnPiles"></div><div id="bnActs"></div></div>
 <canvas id="vfx" width="1600" height="900"></canvas><div id="vign"></div>
 <div id="fx"></div>
@@ -1335,7 +1385,22 @@ const CL=(()=>{
   sniper:'<circle cx="50" cy="50" r="30" fill="none" stroke="#ffd45a" stroke-width="7"/><path d="M50 8v28M50 64v28M8 50h28M64 50h28" stroke="#ffd45a" stroke-width="7"/>',
   ambush:'<path fill="none" stroke="#ffd45a" stroke-width="6" d="M14 60a36 36 0 0 0 72 0z"/><path d="M18 60l6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14z"/>',
   air:'<path d="M50 12c4 0 6 6 6 14v14l30 16v8l-30-8v16l9 7v6l-15-4-15 4v-6l9-7V56l-30 8v-8l30-16V26c0-8 2-14 6-14z"/>',fort:'<path d="M14 88V34h14v12h12V34h20v12h12V34h14v54z"/>'};
- let Q=null,active=false,tok=0;
+ let Q=null,active=false,tok=0,skyURL=null;
+ function skyline(on){const f=document.getElementById('felt');if(!on){f.style.backgroundImage='';return}
+  if(!skyURL){const c=document.createElement('canvas');c.width=1140;c.height=570;const x=c.getContext('2d');
+   const g=x.createLinearGradient(0,0,0,570);g.addColorStop(0,'#2a0610');g.addColorStop(.45,'#5a1020');g.addColorStop(.55,'#3a0812');g.addColorStop(1,'#1a0308');x.fillStyle=g;x.fillRect(0,0,1140,570);
+   const hz=300;let seed=7;const R=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+   const glow=x.createRadialGradient(570,hz,10,570,hz,520);glow.addColorStop(0,'rgba(255,120,60,.35)');glow.addColorStop(1,'rgba(255,120,60,0)');x.fillStyle=glow;x.fillRect(0,0,1140,570);
+   for(let layer=0;layer<2;layer++){let px=-10;while(px<1150){const w=20+R()*46,h=(layer?40:70)+R()*(layer?90:170)*(px<180||px>960?1.15:.75);
+     x.fillStyle=layer?'#2a0a10':'#14050a';x.fillRect(px,hz-h,w,h);if(R()<.25&&!layer){x.fillRect(px+w/2-2,hz-h-26,4,26)}
+     if(!layer)for(let wy=hz-h+6;wy<hz-4;wy+=8)for(let wx=px+4;wx<px+w-4;wx+=7)if(R()<.32){x.fillStyle=`rgba(255,${150+R()*80|0},70,${.5+R()*.5})`;x.fillRect(wx,wy,3,4)}
+     px+=w+R()*6}}
+   x.save();x.globalAlpha=.32;x.translate(0,hz*2);x.scale(1,-1);x.drawImage(c,0,0,1140,hz,0,0,1140,hz);x.restore();
+   const wg=x.createLinearGradient(0,hz,0,570);wg.addColorStop(0,'rgba(40,5,12,.3)');wg.addColorStop(1,'rgba(20,2,6,.95)');x.fillStyle=wg;x.fillRect(0,hz,1140,270);
+   for(let i=0;i<140;i++){x.fillStyle=`rgba(255,${130+R()*90|0},60,${.15+R()*.4})`;x.fillRect(R()*1140,hz+6+Math.pow(R(),1.6)*250,8+R()*30,1.5)}
+   x.fillStyle='#0a0204';x.beginPath();const hx=150,hy=120;x.ellipse(hx,hy,26,8,0,0,7);x.fill();x.fillRect(hx+20,hy-3,40,4);x.fillRect(hx-40,hy-14,90,2.5);x.fillRect(hx-4,hy-14,3,8);
+   skyURL=c.toDataURL('image/jpeg',.85)}
+  f.style.backgroundImage=`radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(20,2,6,.75) 100%),url(${skyURL})`;f.style.backgroundSize='cover'}
  const later2=(f,ms)=>{const T=tok;setTimeout(()=>{if(T===tok&&active)f()},ms)};
  const opp=i=>1-i;
  function build(){const d=[];CH.forEach(c=>{for(let i=0;i<3;i++)d.push({type:'f',...c,uid:++uid})});for(const k in SK)for(let i=0;i<SK[k].c;i++)d.push({type:'s',k,uid:++uid});return shuf(d)}
@@ -1343,7 +1408,7 @@ const CL=(()=>{
  function log(t){Q.hist.push(t);Q.log.push(t);if(Q.log.length>3)Q.log.shift();$('#log').innerHTML=Q.log.map(x=>`<div>${esc(x)}</div>`).join('')}
  /* ---- flow ---- */
  function start(){
-  active=true;tok++;G=null;st.classList.add('pz');
+  active=true;tok++;G=null;st.classList.add('pz','cl');skyline(true);
   Q={P:cfg.seats.slice(0,2).map((s,i)=>({name:s.name||('لاعب '+(i+1)),human:!!s.h,av:ART[AVS[i]],ground:Array.from({length:5},()=>({c:null,up:false})),hand:[],pts:0,st:{att:0,win:0,def:0,tie:0}})),
    deck:build(),disc:[],att:0,phase:'place',placeIdx:0,placeN:0,sel:[],target:cfg.pts||5,over:false,log:[],hist:[],res:null,round:0};
   Q.humans=Q.P.filter(p=>p.human).length;Q.view=Math.max(0,Q.P.findIndex(p=>p.human));
@@ -1352,7 +1417,7 @@ const CL=(()=>{
   VFX.banner('المواجهة','نزّل 5 كروت على الأرض');
   later2(step,500);
  }
- function stop(){active=false;tok++;st.classList.remove('pz')}
+ function stop(){active=false;tok++;st.classList.remove('pz','cl');skyline(false)}
  function halt(){tok++}
  const actor=()=>!Q||Q.over?null:Q.phase==='place'?Q.placeIdx:Q.phase==='attack'?Q.att:Q.phase==='defend'?opp(Q.att):null;
  function step(){
@@ -1453,31 +1518,33 @@ const CL=(()=>{
   const selMode=myAct&&(Q.phase==='attack'||Q.phase==='defend');
   const slot=(i,k)=>{const s=Q.P[i].ground[k];if(!s.c)return `<div class="slotE bnslot" data-a="clslot" data-o="${i}" data-i="${k}"></div>`;
    const mine=i===v,sel=mine&&Q.sel.includes(k),pick=selMode&&mine&&!sel&&canAdd(i,k);
-   const inC=(Q.attL&&i===Q.att&&Q.attL.includes(k))||(Q.defL&&i!==Q.att&&Q.defL.includes(k));
-   return `<div class="bnslot ${inC?'inc':''}" data-a="clslot" data-o="${i}" data-i="${k}">${(s.up||mine)?cHTML(s.c,{down:!s.up&&!sel,sel,pick}):cHTML(s.c,{back:1})}</div>`};
+   const inA=Q.attL&&i===Q.att&&Q.attL.includes(k),inD=Q.defL&&i!==Q.att&&Q.defL.includes(k);
+   return `<div class="bnslot ${inA?'ina':''} ${inD?'ind':''}" data-a="clslot" data-o="${i}" data-i="${k}">${(s.up||mine)?cHTML(s.c,{down:!s.up&&!sel,sel,pick}):cHTML(s.c,{back:1})}</div>`};
   $('#bnOppA').innerHTML=[0,1,2,3,4].map(k=>slot(o,k)).join('');
   $('#bnMyA').innerHTML=[0,1,2,3,4].map(k=>slot(v,k)).join('');
   const hand=me.hand,place=myAct&&Q.phase==='place';
-  $('#bnHand').style.setProperty('--m',(hand.length>7?Math.max(-96,(930-118*hand.length)/(hand.length-1)):8)+'px');
+  $('#bnHand').style.setProperty('--m',(hand.length>6?Math.max(-100,(880-138*hand.length)/(hand.length-1)):16)+'px');
   $('#bnHand').innerHTML=hand.map(c=>cHTML(c,{pick:place&&empty(me)>0,attr:'data-a="clhand"'})).join('');
-  $('#bnOpp').innerHTML=panel(o);$('#bnMe').innerHTML=panel(v);
-  $('#bnPiles').innerHTML=`<button class="bnpile p-f" disabled><span class="lb">الرزمة</span><span class="ct">${Q.deck.length}</span></button><button class="bnpile p-b" disabled><span class="lb">مستعملة</span><span class="ct">${Q.disc.length}</span></button>`;
+  const O=Q.P[o],on=i=>actor()===i&&!Q.over;
+  $('#bnOpp').innerHTML=`<div class="pzp clo ${on(o)?'cur':''}" data-i="${o}"><img src="${O.av}" alt="${esc(O.name)}"><span class="cn">${esc(O.name)}${O.human?'':' 🤖'}</span><span class="rl">${o===Q.att?'⚔️':'🛡'}</span></div>
+   <div id="clTray">${O.hand.slice(0,8).map(()=>'<div class="mb"><i>★</i></div>').join('')}</div><div class="clCnt o">🂠 ${O.hand.length}</div>`;
+  $('#bnMe').innerHTML=`<div class="pzp clm ${on(v)?'cur':''}" data-i="${v}"><img src="${me.av}" alt="${esc(me.name)}"><span class="cn">${esc(me.name)}</span><span class="rl">${v===Q.att?'⚔️':'🛡'}</span></div><div class="clCnt m">🂠 ${me.hand.length}</div>`;
+  const nF=Q.deck.filter(c=>c.type==='f').length,nS=Q.deck.length-nF;
+  $('#bnPiles').innerHTML=`<div class="cldeck f"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22a13 13 0 1 1 0 26a13 13 0 1 1 0-26zM26 80c2-16 12-26 24-26s22 10 24 26z" fill="#0b1830" stroke="#7db8ff" stroke-width="2"/></svg><b>شخصيات</b><em>${nF}</em></div><div class="cldeck s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M58 10L26 56h22l-8 34 34-46H52z" fill="#e3b8ff" stroke="#fff" stroke-width="2"/></svg><b>أكشن</b><em>${nS}</em></div>
+   <div id="clTrash"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z"/></svg><b>الكروت المستبعدة</b><em>${Q.disc.length}</em></div>`;
   // middle totals like the video
-  let mid='';
-  if(Q.attL||(myAct&&Q.phase==='attack'&&Q.sel.length)){
-   const aL=Q.attL||Q.sel,dL=Q.defL||(myAct&&Q.phase==='defend'?Q.sel:null),t=totals(aL,dL);
-   mid=`<div class="side att"><small>TOTAL ATK • ${esc(Q.P[Q.att].name)}</small><b>${t.A}</b></div><div class="vs">${Q.res?esc(Q.res.txt):'VS'}</div><div class="side def"><small>TOTAL DEF • ${esc(Q.P[opp(Q.att)].name)}</small><b>${dL?t.D:'؟'}</b></div>`;
-  } else mid=`<div class="info"><b>${Q.phase==='place'?'تنزيل الكروت':'هجوم '+esc(Q.P[Q.att].name)}</b><span>الجولة ${Q.round+ (Q.phase==='place'?1:0)} • أول من يوصل ${Q.target} نقاط يكسب</span></div>`;
+  const aL=Q.attL||(myAct&&Q.phase==='attack'?Q.sel:[]),dL=Q.defL||(myAct&&Q.phase==='defend'?Q.sel:null),t=totals(aL,dL);
+  const mid=`<div class="side att" title="هجوم ${esc(Q.P[Q.att].name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l8 8M3 4l2-1 8 8-2 2zM20 3l-8 8M21 4l-2-1-8 8 2 2zM5 17l2 2-3 3-2-2zM19 17l-2 2 3 3 2-2z" fill="#ffd45a" stroke="#ffd45a" stroke-width="1.6"/></svg><small>هجوم</small><b>${aL.length?t.A:0}</b></div><div class="crown">♛</div><div class="side def" title="دفاع ${esc(Q.P[opp(Q.att)].name)}"><b>${dL&&dL.length?t.D:(Q.phase==='defend'||Q.phase==='result'?0:'؟')}</b><small>دفاع</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#3d8bff" stroke="#fff" stroke-width="1.5"/></svg></div>`;
   $('#bnMid').innerHTML=mid;
   let hint='',btns='';
   if(Q.over)hint='انتهت المواجهة';
   else if(Q.phase==='result')hint='حساب الهجوم والدفاع...';
   else if(!myAct)hint=`${esc(Q.P[a].name)} ${Q.phase==='defend'?'بيدافع...':Q.phase==='attack'?'بيجهّز الهجوم...':'بينزّل كروته...'}`;
   else if(Q.phase==='place'){hint=empty(me)?`اختر ${empty(me)} كروت من إيدك وانزلهم على الأرض مقلوبين (اضغط على الكارت)`:'كروتك جاهزة على الأرض — اضغط «تم»';btns=`<button data-a="clplaced">تم</button><button class="end" data-a="clauto">توزيع تلقائي</button>`}
-  else if(Q.phase==='attack'){hint=`اختر حتى 3 كروت من أرضك (شخصيات + كرت مهارة واحد بحد أقصى) — مختار ${Q.sel.length}/3`;btns=`<button data-a="clgo" ${validPick(v,Q.sel)?'':'disabled'}>هجوم!</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
-  else if(Q.phase==='defend'){const t=totals(Q.attL,Q.sel);hint=`هجوم الخصم ${t.A} — اختر كروت دفاعك (حتى 3) — دفاعك ${Q.sel.length?t.D:0}`;btns=`<button data-a="clgo" ${Q.sel.length===0||validPick(v,Q.sel)?'':'disabled'}>${Q.sel.length?'دافع!':'استسلام'}</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
+  else if(Q.phase==='attack'){hint=`اختر حتى 3 كروت من أرضك (شخصيات + كرت مهارة واحد بحد أقصى) — مختار ${Q.sel.length}/3`;btns=`<button data-a="clgo" ${validPick(v,Q.sel)?'':'disabled'}>هجوم</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
+  else if(Q.phase==='defend'){const t=totals(Q.attL,Q.sel);hint=`هجوم الخصم ${t.A} — اختر كروت دفاعك (حتى 3) — دفاعك ${Q.sel.length?t.D:0}`;btns=`<button data-a="clgo" ${Q.sel.length===0||validPick(v,Q.sel)?'':'disabled'}>${Q.sel.length?'دفاع':'استسلام'}</button><button class="end" data-a="clclear">مسح الاختيار</button>`}
   $('#bnHint').textContent=hint;$('#bnActs').innerHTML=btns;$('#bnBar').style.display='none';
-  $('#score').innerHTML=`<span>المواجهة • <em>${Q.target}</em> نقاط</span><span style="opacity:.5;font-size:16px">1 ضد 1</span>`;
+  $('#score').innerHTML=`<span class="clsc" title="${esc(me.name)} — ${esc(O.name)} • أول من يوصل ${Q.target}">${me.pts} — ${O.pts}</span>`;
  }
  function act(a,ds){
   if(!active||!Q||Q.over)return;const v=Q.view,me=Q.P[v];if(actor()!==v||!me.human)return;
