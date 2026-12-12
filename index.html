@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;overscroll-behavior:none;background:#0b1118;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) translate(var(--sx,0px),var(--sy,0px)) scale(calc(var(--s,1) * var(--cz,1)));overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1a2433,#0b1118 70%)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) translate(var(--sx,0px),var(--sy,0px)) translate(var(--px,0px),var(--py,0px)) scale(calc(var(--s,1) * var(--cz,1)));overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1a2433,#0b1118 70%)}
 
 #stage.w1 #bnActs button.sl{position:relative;overflow:hidden;--p:0;touch-action:none;cursor:grab;padding:0}
 #stage.w1 #bnActs button.sl .tx{position:relative;z-index:1;display:block;padding-left:20px;opacity:calc(1 - var(--p)*1.4);transition:opacity .1s}
@@ -53,6 +53,30 @@ button{font-family:inherit;cursor:pointer}
 #aimArrow path#aimP{fill:none;stroke:#ff5a3a;stroke-width:6;stroke-dasharray:14 10;marker-end:url(#ah);filter:drop-shadow(0 0 8px #ff3a1a);animation:aimDash .5s linear infinite}
 @keyframes aimDash{to{stroke-dashoffset:-24}}
 #stage.w1 #wTrash.dropok{box-shadow:0 0 0 3px #ff7a3a,0 0 40px #ff5a1a;animation:zonePulse .8s infinite}
+
+#cine{position:fixed;inset:0;pointer-events:none;z-index:60}
+#cine .lb{position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .35s cubic-bezier(.3,1,.4,1)}
+#cine .lb.t{top:0;transform:translateY(-100%)}#cine .lb.b{bottom:0;transform:translateY(100%)}
+#cine.lbox .lb{transform:none}
+#cine .speed{position:absolute;inset:-20%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff0 0deg,#fff0 4deg,#ffffff2a 4.6deg,#fff0 5.4deg);-webkit-mask:radial-gradient(circle,#0000 30%,#000 70%);mask:radial-gradient(circle,#0000 30%,#000 70%);transition:opacity .25s}
+#cine.speed .speed{opacity:1;animation:spdRot .5s linear infinite}
+@keyframes spdRot{to{transform:rotate(9deg)}}
+#cine .vig{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse at center,#0000 45%,var(--vc,#f00) 130%)}
+#cine.vigR .vig{--vc:#ff2a0a;opacity:.85}#cine.vigB .vig{--vc:#1a6aff;opacity:.85}#cine.vigW .vig{--vc:#ffffff;opacity:.7}
+#cine .glitch{position:absolute;inset:0;opacity:0}
+#cine.glitch .glitch{animation:glitch .9s steps(2) forwards;background:repeating-linear-gradient(0deg,#ff00401a 0 3px,#0000 3px 7px)}
+@keyframes glitch{0%{opacity:1;transform:translateX(0)}20%{transform:translateX(-12px);filter:hue-rotate(90deg)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}100%{opacity:0;transform:none}}
+#cine.glitch~#stage,body:has(#cine.glitch) #stage{animation:stGlitch .5s steps(3) 1}
+@keyframes stGlitch{33%{filter:drop-shadow(6px 0 #f00) drop-shadow(-6px 0 #0ff)}66%{filter:drop-shadow(-4px 0 #f00) drop-shadow(4px 0 #0ff) saturate(2)}}
+body:has(#cine.chroma) #stage{filter:drop-shadow(5px 0 #ff000088) drop-shadow(-5px 0 #00ffff88) brightness(1.25)}
+#cine .crack{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;transform:translate(-50%,-50%) scale(.6);opacity:0;background:
+ linear-gradient(20deg,#0000 49.4%,#fff9 49.7%,#fff9 50.3%,#0000 50.6%),linear-gradient(-35deg,#0000 49.5%,#fffa 49.8%,#fffa 50.2%,#0000 50.5%),linear-gradient(80deg,#0000 49.6%,#fff8 49.8%,#fff8 50.2%,#0000 50.4%),linear-gradient(140deg,#0000 49.6%,#fff8 49.8%,#fff8 50.2%,#0000 50.4%);
+ -webkit-mask:radial-gradient(circle,#000 0,#000 30%,#0000 62%);mask:radial-gradient(circle,#000 0,#000 30%,#0000 62%);filter:drop-shadow(0 0 6px #ffb04a)}
+#cine.crack .crack{animation:crack 1.5s ease-out forwards}
+@keyframes crack{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+#stage.w1 .pill.bump{animation:pillBump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pillBump{40%{transform:scale(1.25);filter:brightness(1.8)}}
+@media (prefers-reduced-motion: reduce){#cine .speed,#cine .crack,#cine .glitch{display:none}}
 </style>
 </head>
 <body>
@@ -766,6 +790,45 @@ function sticker(i,k){
 const FX=()=>CL.fx;
 let lpFired=false;
 /* ---------- ماتش بونطو: قواعد حرب الاحترام (1 ضد 1) ---------- */
+
+/* ===== CAMERA + CINEMATIC FX ===== */
+const CAM=(()=>{const RMc=matchMedia('(prefers-reduced-motion: reduce)').matches;let z=1,x=800,y=450,raf=0;
+ function S(){return parseFloat(getComputedStyle(st).getPropertyValue('--s'))||1}
+ function apply(){const s=S(),mx=(z-1)*800*s,my=(z-1)*450*s;let px=-(x-800)*s*z,py=-(y-450)*s*z;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));
+  st.style.setProperty('--cz',z.toFixed(4));st.style.setProperty('--px',px.toFixed(1)+'px');st.style.setProperty('--py',py.toFixed(1)+'px')}
+ function to(tz,tx=800,ty=450,ms=500,ease){if(RMc){return}cancelAnimationFrame(raf);const fz=z,fx=x,fy=y,t0=performance.now();
+  const E=ease==='back'?(p=>{const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}):ease==='out'?(p=>1-Math.pow(1-p,3)):(p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2);
+  const f=n=>{const p=Math.min(1,(n-t0)/Math.max(1,ms)),e=E(p);z=fz+(tz-fz)*e;x=fx+(tx-fx)*e;y=fy+(ty-fy)*e;apply();if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+ function punch(tx,ty,amt=.12,ms=420){const bz=z,bx=x,by=y;to(bz+amt,bx+(tx-bx)*.5,by+(ty-by)*.5,ms*.35,'out');setTimeout(()=>to(bz,bx,by,ms*.65,'back'),ms*.35)}
+ function reset(ms=600){to(1,800,450,ms,'back')}
+ addEventListener('resize',apply);
+ return{to,punch,reset,get z(){return z}}})();
+const CINE=(()=>{const $$=q=>document.querySelector(q);
+ function ov(){let o=$$('#cine');if(!o){o=document.createElement('div');o.id='cine';o.innerHTML='<div class="lb t"></div><div class="lb b"></div><div class="speed"></div><div class="vig"></div><div class="glitch"></div><div class="crack"></div>';document.body.appendChild(o)}return o}
+ function on(cls,ms){const o=ov();o.classList.remove(cls);void o.offsetWidth;o.classList.add(cls);if(ms)setTimeout(()=>o.classList.remove(cls),ms)}
+ function off(cls){ov().classList.remove(cls)}
+ function cen(el){return VFX.rel(el)}
+ function slam(q,col='#ff6a3a'){if(!q)return;VFX.ring(q.cx,q.cy,col,q.w*1.4,.45,6);VFX.ring(q.cx,q.cy,'#ffffff',q.w*.9,.3,3);
+  for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*5;VFX.add({x:q.cx+Math.cos(a)*q.w*.4,y:q.y+q.h*.9,vx:Math.cos(a)*sp,vy:-Math.abs(Math.sin(a))*sp*.6,life:.7,size:4+Math.random()*5,color:'#8a6a4a',type:'smoke',grav:.02,add:false})}
+  VFX.burst(q.cx,q.cy,{n:30,speed:9,colors:['#fff',col,'#ffd45a'],life:.55,grav:.15});SND.play('hit')}
+ function attackIntro(slot){on('lbox',1500);on('speed',1300);on('vigR',1500);const q=cen(slot);
+  if(q){CAM.to(1.32,q.cx,q.cy-40,380,'out');setTimeout(()=>{slam(q);VFX.shake(12,.3);VFX.flash('255,80,40',.25)},300);
+   setTimeout(()=>{const m=cen($$('#bnMid'));if(m){VFX.tracer({x:q.cx,y:q.cy},{x:m.cx,y:m.cy},{dur:.35,color:'#ff6a3a'});CAM.to(1.12,m.cx,m.cy,420)}},800);
+   setTimeout(()=>CAM.to(1.04,800,450,600,'back'),1350)}
+  SND.play('missile')}
+ function reveal(slot,att){const q=cen(slot);if(!q)return;CAM.punch(q.cx,q.cy,.1,460);setTimeout(()=>{slam(q,att?'#ff5a3a':'#4aa8ff');if(!att){VFX.shield(q.cx,q.cy)}else VFX.slash(q.cx,q.cy,'#ffb08a')},120);on(att?'vigR':'vigB',700)}
+ function clash(){on('lbox',2600);on('speed',900);const m=cen($$('#bnMid'));if(!m)return;CAM.to(1.38,m.cx,m.cy,430,'out');
+  /* energy streams from every revealed card into the middle */
+  document.querySelectorAll('.bnslot.ina .bc,.bnslot.ind .bc').forEach((e,i)=>{const p=cen(e),att=!!e.closest('.ina');if(!p)return;setTimeout(()=>VFX.beam?VFX.tracer({x:p.cx,y:p.cy},{x:m.cx,y:m.cy},{dur:.3,color:att?'#ff6a3a':'#5ab0ff'}):0,i*60)})}
+ function impact(win,peace){const m=cen($$('#bnMid'));on('chroma',380);on(peace?'vigW':win?'vigR':'vigB',1600);
+  if(m){for(let k=0;k<3;k++)setTimeout(()=>VFX.ring(m.cx,m.cy,k==1?'#ffffff':win?'#ff6a2a':'#3d8bff',200+k*140,.6,7-k*2),k*90);
+   VFX.shatter?VFX.shatter(m.cx,m.cy):0;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,sp=6+Math.random()*12;VFX.add({x:m.cx,y:m.cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:.9,size:3+Math.random()*4,color:peace?'#fff':win?'#ffb04a':'#8fd0ff',type:'shard',grav:.2,rot:Math.random()*6,vr:(Math.random()-.5)*.6})}}
+  if(win&&!peace)on('crack',1500);
+  setTimeout(()=>CAM.to(1.18,800,450,500,'out'),350);setTimeout(()=>CAM.reset(900),1700)}
+ function eib(){on('glitch',900);on('vigR',1200);CAM.to(1.2,800,470,200,'out');setTimeout(()=>CAM.to(.96,800,450,250,'out'),220);setTimeout(()=>CAM.reset(500),600)}
+ function win(){const sc=cen($$('#score'));if(sc)setTimeout(()=>{CAM.punch(sc.cx,sc.cy+200,.06,500)},1400)}
+ function clear(){const o=$$('#cine');if(o)o.className=''}
+ return{attackIntro,reveal,clash,impact,eib,win,clear,on,off,slam}})();
 const PZ=(()=>{
  const LEG=[
   {id:'boss',name:'الزعيم الكبير',atk:6,def:0,art:'leader',ab:'لو الهجمة نجحت، بتاخد نقطتين احترام بدل نقطة'},
@@ -824,7 +887,7 @@ const PZ=(()=>{
   if(cfg.n!==2)log('ملاحظة: ماتش بونطو للاعبين اثنين فقط — لعب أول مقعدين');
   later2(()=>{FX().phaseWipe('مرحلة التسخين','بدّل مقاتلين من إيدك مع الساحة مجاناً','place');step()},2600);
  }
- function stop(){active=false;tok++;st.classList.remove('pz','w1','bn');delete st.dataset.ph;FX().camZoom(1,10)}
+ function stop(){active=false;tok++;st.classList.remove('pz','w1','bn');delete st.dataset.ph;FX().camZoom(1,10);CAM.reset(0);CINE.clear()}
  function halt(){tok++}
  /* ---- helpers ---- */
  const actor=()=>{if(!Z||Z.over||Z.phase==='resolving')return null;if(Z.phase==='setup')return Z.setupIdx;if(Z.phase==='combat')return Z.C.prio==='att'?Z.C.att:Z.C.def;if(Z.phase==='radd')return Z.C.def;return Z.cur};
@@ -915,32 +978,32 @@ const PZ=(()=>{
   if(isLeg(s.c,'hiba')){Z.C.noPeace=true;log('أبو الهيبة: ممنوع الصلح في الهجمة دي')}
   if(s.c.kind==='leg'){FX().phaseWipe(s.c.name,s.c.ab,'mp');SND.play('crit');later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){VFX.beam(q.cx,q.y+q.h);VFX.burst(q.cx,q.cy,{n:40,speed:8,colors:['#fff3b0','#ffd45a','#ffffff'],grav:-.02,life:1,type:'dot'})}},300)}
   later2(()=>{const q=VFX.rel(slotEl(i,k));if(q)FX().numPop(q.cx,q.y+20,att?`ATK +${s.c.atk}`:`DEF +${s.c.def}`,att?'att':'def')},420);
-  later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){att?VFX.burst(q.cx,q.cy,{n:26,speed:6,colors:['#ff6a6a','#ffd45a','#fff'],life:.6}):VFX.shield(q.cx,q.cy)}},40);
+  later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){att?VFX.burst(q.cx,q.cy,{n:26,speed:6,colors:['#ff6a6a','#ffd45a','#fff'],life:.6}):VFX.shield(q.cx,q.cy)}if(!Z.introCam)CINE.reveal(slotEl(i,k),att)},40);
  }
  function startAttack(i,k){
   const P=Z.P[i],s=P.arena[k];P.st.att++;
   Z.C={att:i,def:opp(i),attackers:[],defenders:[],stack:[],resp:null,defMoves:3,prio:'def',passes:0,noPeace:false};
   Z.phase='combat';Z.ui=null;Z.sel=null;
   FX().phaseWipe('هجمة احترام!',P.name+' بيهاجم','att');
-  reveal(i,k);
+  Z.introCam=true;reveal(i,k);later2(()=>{CINE.attackIntro(slotEl(i,k));Z.introCam=false},30);
   const r=draw('r');Z.C.resp=r;spend(i,1);SND.play('draw');
-  if(r.eib){log(`😱 «عيب!» — هجمة ${P.name} فشلت فوراً`);Z.C.revealed=true;VFX.flash('255,30,30',.45);VFX.shake(14,.4);FX().resultFx('def','عيب!','الهجمة فشلت فوراً');SND.play('out');
+  if(r.eib){log(`😱 «عيب!» — هجمة ${P.name} فشلت فوراً`);Z.C.revealed=true;later2(()=>CINE.eib(),700);VFX.flash('255,30,30',.45);VFX.shake(14,.4);FX().resultFx('def','عيب!','الهجمة فشلت فوراً');SND.play('out');
    if(P.pts.length){const lost=P.pts.pop();Z.burn.r.push(lost);log(`${P.name} خسر نقطة احترام`)}
    Z.burn.r.push(r);P.st.fail++;Z.phase='resolving';render();later2(()=>{Z.C=null;Z.phase='main';afterCombat()},1300);return}
   log(`${P.name} سحب كارت احترام مقلوب`);
   later2(()=>{const m=VFX.rel($('#bnMid .resp'));if(m)VFX.cardFly($('.wdeck.r')||$('.cldeck.r'),$('#bnMid .resp'))},60);
-  later2(()=>{FX().wall();FX().camZoom(1.05,700);step()},700);
+  later2(()=>{FX().wall();step()},1400);
  }
  function act(i,fn){Z.C.passes=0;fn();Z.C.prio=Z.C.prio==='att'?'def':'att';step()}
  function pass(i,auto){if(Z.phase!=='combat')return;Z.C.passes++;log(`${Z.P[i].name} ${auto?'ما عندوش رد':'مرّر'}`);if(Z.C.passes>=2){resolve();return}Z.C.prio=Z.C.prio==='att'?'def':'att';step()}
  function resolve(){
   if(Z.phase!=='combat')return;Z.phase='resolving';
-  document.querySelectorAll('#bnOppA .bnslot.ina,#bnOppA .bnslot.ind').forEach(e=>e.classList.add('clashD'));document.querySelectorAll('#bnMyA .bnslot.ina,#bnMyA .bnslot.ind').forEach(e=>e.classList.add('clashU'));SND.play('slash');FX().camZoom(1.1,430);
-  later2(resolve2,430);later2(()=>FX().camZoom(1,900),2300);
+  document.querySelectorAll('#bnOppA .bnslot.ina,#bnOppA .bnslot.ind').forEach(e=>e.classList.add('clashD'));document.querySelectorAll('#bnMyA .bnslot.ina,#bnMyA .bnslot.ind').forEach(e=>e.classList.add('clashU'));SND.play('slash');CINE.clash();
+  later2(resolve2,480);
  }
  function resolve2(){
   const C=Z.C,A=Z.P[C.att],D=Z.P[C.def],r=C.resp;C.revealed=true;
-  const at=attTotal(),dt=defTotal();render();
+  const at=attTotal(),dt=defTotal();render();CINE.impact(at>dt,peaceOn());if(at>dt&&!peaceOn())CINE.win();
   {const ca=[...document.querySelectorAll('.bnslot.ina .bc')].map(e=>VFX.rel(e)),cd=[...document.querySelectorAll('.bnslot.ind .bc')].map(e=>VFX.rel(e)),mq=VFX.rel($('#bnMid'));if(mq){ca.forEach(p=>{VFX.bolt({x:p.cx,y:p.cy},{x:mq.cx,y:mq.cy},'#ff8a4a',.5);cd.forEach(q=>VFX.bolt({x:p.cx,y:p.cy},{x:q.cx,y:q.cy},'#9fd4ff',.45,34,2.5))});cd.forEach(q=>VFX.bolt({x:q.cx,y:q.cy},{x:mq.cx,y:mq.cy},'#6fb2ff',.5));VFX.explosion(mq.cx,mq.cy,1.1);VFX.ring(mq.cx,mq.cy,peaceOn()?'#ffffff':at>dt?'#ff6a2a':'#3d8bff',260,.7,8);VFX.shake(16,.45)}}
   later2(()=>{const q=VFX.rel($('#bnMid .resp'));if(q)VFX.ring(q.cx,q.cy,'#ffd45a',90,.5,4)},40);
   if(peaceOn()){Z.piles.r.unshift(r);log(`🤝 صلح! الهجمة اتلغت وكارت الاحترام رجع تحت المجموعة`);SND.play('heal');FX().resultFx('tie','صلح!','الهجمة اتلغت وكارت الاحترام رجع للمجموعة');
@@ -971,7 +1034,7 @@ const PZ=(()=>{
  }
  function endByPile(){const [a,b]=Z.P;let w=ptsCount(a)>ptsCount(b)?0:ptsCount(b)>ptsCount(a)?1:ptsVal(a)>ptsVal(b)?0:ptsVal(b)>ptsVal(a)?1:-1;log('كروت الاحترام خلصت!');endGame(w,true)}
  function endGame(w,pile){
-  Z.over=true;Z.phase='over';FX().camZoom(1,500);render();SND.play('win');if(w>=0)VFX.confetti(true);
+  Z.over=true;Z.phase='over';CAM.reset(500);CINE.clear();render();SND.play('win');if(w>=0)VFX.confetti(true);
   later2(()=>{const W=Z.P[w];
    $('#endT').textContent=w<0?'تعادل!':`🏆 ${W.name} زعيم الاحترام!`;
    $('#endP').innerHTML=`<p style="text-align:center">${pile?'كروت الاحترام خلصت — ':''}${Z.P.map(p=>`${esc(p.name)}: ${ptsCount(p)} نقاط`).join('  •  ')}</p><table class="stats"><tr><th>الزعيم</th><th>النقاط</th><th>هجمات</th><th>ناجحة</th><th>دفاعات صامدة</th><th>كروت خاصة</th></tr>${Z.P.map(p=>`<tr class="${p===W?'top':''}"><td>${esc(p.name)}</td><td>${ptsCount(p)}</td><td>${p.st.att}</td><td>${p.st.win}</td><td>${p.st.def}</td><td>${p.st.sp}</td></tr>`).join('')}</table>`;
@@ -1077,7 +1140,7 @@ const PZ=(()=>{
    mid=`<div class="wpills"><div class="pill d">🛡 دفاع <b>${defTotal()}</b></div><div class="resp">${C.resp?(showR?cHTML(C.resp):cHTML(C.resp,{back:1})):''}</div><div class="pill a">⚔ هجوم <b>${atShown}</b></div></div>
    <div class="stack">${C.stack.map(e=>`<span class="${e.cancelled?'x':''} b${e.by===C.att?'a':'d'}">${SP[e.k].n}</span>`).join('')}${C.noPeace?'<span class="x">صلح ممنوع</span>':''}${jabalIn()&&activeStack().some(e=>e.k==='tahzeeq')?'<span class="x">الجبل لغى التهزيق</span>':''}${C.resp&&!C.revealed&&showR&&v===C.def?'<span>الحكيم شاف كارت الاحترام</span>':''}</div>`}
   else mid=`<div class="wpills"><div class="pill d">🛡 دفاع <b>0</b></div><div class="pill a">⚔ هجوم <b>0</b></div></div><div class="dz">اسحب مقاتل مقلوب لهنا أو اضغط «هجمة احترام» ⚔</div>`;
-  $('#bnMid').innerHTML=mid;
+  $('#bnMid').innerHTML=mid;{const pv=window.__pv||(window.__pv={a:0,d:0});const pa=$('#bnMid .pill.a b'),pd=$('#bnMid .pill.d b');[[pa,'a','#ff6a3a'],[pd,'d','#5ab0ff']].forEach(([b,k,col])=>{if(!b)return;const n=parseInt(b.textContent)||0;if(n>pv[k]){const p=b.parentElement;p.classList.add('bump');const q=VFX.rel(p);if(q){VFX.burst(q.cx,q.cy,{n:18,speed:5,colors:['#fff',col],life:.5,grav:0,type:'dot'});VFX.ring(q.cx,q.cy,col,90,.35,3)}let c=pv[k];const st2=Math.max(1,Math.ceil((n-c)/10));b.textContent=c;const iv=setInterval(()=>{c=Math.min(n,c+st2);b.textContent=c;if(c>=n)clearInterval(iv)},40)}pv[k]=n})}
   // hint + bar + buttons
   let hint='',btns='',bar='';
   if(Z.over)hint='انتهى الماتش';
