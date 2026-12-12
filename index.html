@@ -403,7 +403,48 @@ button{font-family:inherit;cursor:pointer}
 #score.pulse{animation:scp .8s}@keyframes scp{30%{transform:scale(1.22);box-shadow:0 0 40px #ffd45a;border-color:#ffd45a}}
 #stage.cl #bnMid .crown{animation:crn 2.4s ease-in-out infinite}@keyframes crn{50%{transform:translateY(-4px) scale(1.12);text-shadow:0 0 22px #ffd45a,0 0 40px #e9b949}}
 </style>
-<div id="pz"><div id="clAmb"><i style="left:260px;top:300px;animation-delay:0.00s"></i><i style="left:397px;top:353px;animation-delay:0.37s"></i><i style="left:534px;top:406px;animation-delay:0.74s"></i><i style="left:671px;top:349px;animation-delay:1.11s"></i><i style="left:808px;top:402px;animation-delay:1.48s"></i><i style="left:945px;top:345px;animation-delay:1.85s"></i><i style="left:1082px;top:398px;animation-delay:2.22s"></i><i style="left:1219px;top:341px;animation-delay:2.59s"></i><i style="left:1356px;top:394px;animation-delay:2.96s"></i><i style="left:393px;top:337px;animation-delay:0.33s"></i><i style="left:530px;top:390px;animation-delay:0.70s"></i><i style="left:667px;top:333px;animation-delay:1.07s"></i><i style="left:804px;top:386px;animation-delay:1.44s"></i><i style="left:941px;top:329px;animation-delay:1.81s"></i><i style="left:1078px;top:382px;animation-delay:2.18s"></i><i style="left:1215px;top:325px;animation-delay:2.55s"></i><i style="left:1352px;top:378px;animation-delay:2.92s"></i><i style="left:389px;top:321px;animation-delay:0.29s"></i><i style="left:526px;top:374px;animation-delay:0.66s"></i><i style="left:663px;top:317px;animation-delay:1.03s"></i><i style="left:800px;top:370px;animation-delay:1.40s"></i><i style="left:937px;top:313px;animation-delay:1.77s"></i><i style="left:1074px;top:366px;animation-delay:2.14s"></i><i style="left:1211px;top:309px;animation-delay:2.51s"></i><i style="left:1348px;top:362px;animation-delay:2.88s"></i><i style="left:385px;top:305px;animation-delay:0.25s"></i><i style="left:522px;top:358px;animation-delay:0.62s"></i><i style="left:659px;top:301px;animation-delay:0.99s"></i><i style="left:796px;top:354px;animation-delay:1.36s"></i><i style="left:933px;top:407px;animation-delay:1.73s"></i><div id="clHeli"><svg viewBox="0 0 96 34" aria-hidden="true"><g fill="#0a0204"><ellipse cx="50" cy="20" rx="20" ry="8"/><rect x="8" y="17" width="30" height="4"/><rect x="4" y="10" width="6" height="10"/><rect x="18" y="6" width="64" height="2.5"/><rect x="48" y="7" width="3" height="6"/><rect x="40" y="28" width="22" height="2"/></g></svg><b></b></div></div><div id="bnOppA" class="bnrow"></div><div id="bnMid"></div><div id="bnMyA" class="bnrow"></div><div id="bnHint"></div><div id="bnBar"></div><div id="bnHand"></div><div id="bnOpp"></div><div id="bnMe"></div><div id="bnPiles"></div><div id="bnActs"></div></div>
+<style>
+#stage.cl .bc{box-shadow:0 3px 0 #5a3a0a,0 10px 22px #000c}
+#stage.cl .bc::before{box-shadow:inset 0 0 0 1px #000a,inset 0 0 22px #000c}
+#stage.cl .bc .art{box-shadow:inset 0 -24px 24px -10px #000c}
+#stage.cl .bc .gl{position:absolute;inset:3px;border-radius:9px;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.45),rgba(255,255,255,0) 45%);mix-blend-mode:overlay}
+#stage.cl .bc:hover .gl{opacity:1}
+#stage.cl #bnHand .bc:hover,#stage.cl #bnMyA .bc:hover{transform:translateY(-14px) perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.07);transition:transform .08s}
+#stage.cl #bnOppA .bc:not(.back):hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04)}
+#stage.cl .bc .holo{position:absolute;inset:3px;border-radius:9px;pointer-events:none;background:linear-gradient(115deg,#ff006644,#ffcc0044,#33ff9944,#00ccff44,#cc66ff44,#ff006644);background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.55;animation:holo 5s linear infinite}
+@keyframes holo{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+#pz>#clSpot{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 260px at var(--mx,800px) var(--my,400px),rgba(255,220,150,.13),transparent 70%);mix-blend-mode:screen}
+#stage.cl #pz>#clSpot{display:block}
+#clAmb .fog{position:absolute;left:-400px;width:2200px;height:160px;background:radial-gradient(ellipse at 20% 50%,rgba(255,200,200,.07),transparent 60%),radial-gradient(ellipse at 60% 40%,rgba(255,220,200,.06),transparent 55%),radial-gradient(ellipse at 85% 60%,rgba(255,200,180,.07),transparent 60%);filter:blur(6px);animation:fog 40s linear infinite}
+#clAmb .fog.f2{top:330px;animation-duration:58s;animation-direction:reverse;opacity:.8}#clAmb .fog.f1{top:220px}
+@keyframes fog{to{transform:translateX(400px)}}
+#stage.cl .bc.burn{animation:burn .7s ease-in forwards!important}
+@keyframes burn{0%{filter:brightness(1)}35%{filter:brightness(2) sepia(1) saturate(4) hue-rotate(-20deg)}100%{filter:brightness(3) sepia(1) saturate(6);opacity:0;transform:scale(.85) translateY(-14px);clip-path:inset(0 0 100% 0)}}
+.think{position:absolute;left:96px;top:-6px;display:flex;gap:4px;padding:8px 10px;border-radius:16px;background:#fff;box-shadow:0 4px 10px #000a}
+.think::after{content:"";position:absolute;left:-6px;bottom:2px;width:12px;height:12px;background:#fff;border-radius:50%}
+.think i{width:8px;height:8px;border-radius:50%;background:#333;animation:th 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes th{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+#stage.cl #bnActs button{position:relative;overflow:hidden}
+#stage.cl #bnActs button:not(.end):not(:disabled){animation:btnP 1.6s ease-in-out infinite}
+#stage.cl #bnActs button:not(.end):not(:disabled)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-130%);animation:shine 2.2s 1s infinite}
+@keyframes btnP{50%{box-shadow:0 6px 0 #8a5a0a,0 0 34px #ffd45a;transform:scale(1.04)}}
+.clintro{position:absolute;inset:0;z-index:35;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,#000a,#000e);animation:ciOut 2.6s forwards}
+.clintro .bar{position:absolute;left:0;right:0;height:110px;background:#000}.clintro .bar.t{top:0;animation:barT .5s ease-out}.clintro .bar.b{bottom:0;animation:barB .5s ease-out}
+@keyframes barT{from{transform:translateY(-100%)}}@keyframes barB{from{transform:translateY(100%)}}
+.clintro .lg{font:900 86px Cairo;transform:skewX(-10deg);line-height:1;direction:ltr;background:linear-gradient(#fff3b0,#e9b949 50%,#9a6a14);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3a2200) drop-shadow(0 0 30px #e9b94988);animation:lgIn .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lgIn{0%{transform:scale(3) skewX(-10deg);opacity:0}100%{transform:skewX(-10deg);opacity:1}}
+@keyframes subIn{from{transform:translateY(20px);opacity:0}}
+.clintro .vsrow{display:flex;align-items:center;gap:60px}
+.clintro .pl{display:flex;flex-direction:column;align-items:center;gap:8px}.clintro .pl img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid}.clintro .pl span{font-size:26px;font-weight:900}
+.clintro .pl.l img{border-color:#ff5a2a;box-shadow:0 0 40px #ff5a2a}.clintro .pl.r img{border-color:#3d8bff;box-shadow:0 0 40px #3d8bff}
+.clintro .pl.l{animation:plL .7s .3s cubic-bezier(.2,1.3,.4,1) both}.clintro .pl.r{animation:plR .7s .3s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes plL{from{transform:translateX(-600px)}}@keyframes plR{from{transform:translateX(600px)}}
+.clintro .vsrow b{font:900 96px Cairo;transform:skewX(-10deg);color:#fff;text-shadow:-6px 0 0 #ff3b3b,6px 0 0 #3d8bff,0 0 30px #fff;animation:vsIn .5s .85s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes vsIn{from{transform:scale(4) rotate(-20deg) skewX(-10deg);opacity:0}}
+.clintro .sub{font-size:24px;font-weight:800;color:#ffe3a0;animation:subIn .6s 1.1s both}
+@keyframes ciOut{0%,82%{opacity:1}100%{opacity:0}}
+</style>
+<div id="pz"><div id="clAmb"><div class="fog f1"></div><div class="fog f2"></div><i style="left:260px;top:300px;animation-delay:0.00s"></i><i style="left:397px;top:353px;animation-delay:0.37s"></i><i style="left:534px;top:406px;animation-delay:0.74s"></i><i style="left:671px;top:349px;animation-delay:1.11s"></i><i style="left:808px;top:402px;animation-delay:1.48s"></i><i style="left:945px;top:345px;animation-delay:1.85s"></i><i style="left:1082px;top:398px;animation-delay:2.22s"></i><i style="left:1219px;top:341px;animation-delay:2.59s"></i><i style="left:1356px;top:394px;animation-delay:2.96s"></i><i style="left:393px;top:337px;animation-delay:0.33s"></i><i style="left:530px;top:390px;animation-delay:0.70s"></i><i style="left:667px;top:333px;animation-delay:1.07s"></i><i style="left:804px;top:386px;animation-delay:1.44s"></i><i style="left:941px;top:329px;animation-delay:1.81s"></i><i style="left:1078px;top:382px;animation-delay:2.18s"></i><i style="left:1215px;top:325px;animation-delay:2.55s"></i><i style="left:1352px;top:378px;animation-delay:2.92s"></i><i style="left:389px;top:321px;animation-delay:0.29s"></i><i style="left:526px;top:374px;animation-delay:0.66s"></i><i style="left:663px;top:317px;animation-delay:1.03s"></i><i style="left:800px;top:370px;animation-delay:1.40s"></i><i style="left:937px;top:313px;animation-delay:1.77s"></i><i style="left:1074px;top:366px;animation-delay:2.14s"></i><i style="left:1211px;top:309px;animation-delay:2.51s"></i><i style="left:1348px;top:362px;animation-delay:2.88s"></i><i style="left:385px;top:305px;animation-delay:0.25s"></i><i style="left:522px;top:358px;animation-delay:0.62s"></i><i style="left:659px;top:301px;animation-delay:0.99s"></i><i style="left:796px;top:354px;animation-delay:1.36s"></i><i style="left:933px;top:407px;animation-delay:1.73s"></i><div id="clHeli"><svg viewBox="0 0 96 34" aria-hidden="true"><g fill="#0a0204"><ellipse cx="50" cy="20" rx="20" ry="8"/><rect x="8" y="17" width="30" height="4"/><rect x="4" y="10" width="6" height="10"/><rect x="18" y="6" width="64" height="2.5"/><rect x="48" y="7" width="3" height="6"/><rect x="40" y="28" width="22" height="2"/></g></svg><b></b></div></div><div id="clSpot"></div><div id="bnOppA" class="bnrow"></div><div id="bnMid"></div><div id="bnMyA" class="bnrow"></div><div id="bnHint"></div><div id="bnBar"></div><div id="bnHand"></div><div id="bnOpp"></div><div id="bnMe"></div><div id="bnPiles"></div><div id="bnActs"></div></div>
 <canvas id="vfx" width="1600" height="900"></canvas><div id="vign"></div>
 <div id="fx"></div>
 <div class="ov" id="ovSetup"><div class="box">
@@ -1474,8 +1515,8 @@ const CL=(()=>{
   Q.P.forEach(P=>{for(let n=0;n<8;n++)P.hand.push(draw())});
   log(`المواجهة! كل لاعب ينزّل 5 كروت مقلوبة — أول واحد يوصل ${Q.target} نقاط يكسب`);
   later2(()=>{for(let n=0;n<6;n++){VFX.cardFly($('.cldeck.'+(n%3?'f':'s')),$('#bnHand'),n*110);VFX.cardFly($('.cldeck.'+(n%3?'f':'s')),$('#clTray'),n*110+55)}SND.play('draw2')},350);
-  VFX.banner('المواجهة','نزّل 5 كروت على الأرض');
-  later2(step,500);
+  intro();
+  later2(step,2600);
  }
  function stop(){active=false;tok++;clearInterval(CL_AURA);st.classList.remove('pz','cl');delete st.dataset.ph;skyline(false)}
  function halt(){tok++}
@@ -1532,13 +1573,19 @@ const CL=(()=>{
   Q.res={A,D,txt};log(`${txt} ${sub}`);resultFx(A>D?'win':D>A?'def':'tie',txt,sub);if(A!==D)later2(()=>{const m=VFX.rel($('#bnMid')),sc=VFX.rel($('#score'));if(m&&sc){VFX.tracer({x:m.cx,y:m.cy},{x:sc.cx,y:sc.cy},{dur:.7,color:'#ffd45a',onHit:()=>{VFX.burst(sc.cx,sc.cy,{n:40,speed:7,colors:['#fff3b0','#ffd45a','#ff9a2a'],life:.8});VFX.ring(sc.cx,sc.cy,'#ffd45a',90,.5,5);const e=$('#score');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');SND.play('pop')}})}},700);if(A===D)VFX.flash('200,120,255',.45);else VFX.flash(A>D?'255,90,40':'60,140,255',.35);render();
   later2(()=>{
    for(const [i,P] of Q.P.entries())if(P.pts>=Q.target){endGame(i);return}
-   // discard revealed, refill hands, swap roles
+   document.querySelectorAll('.bnslot.ina .bc,.bnslot.ind .bc').forEach(e=>{e.classList.add('burn');const q=VFX.rel(e);if(q)VFX.flames(q.cx,q.cy-30)});SND.play('boom');
+   later2(()=>{
    Q.P.forEach((P,pi)=>{let used=0;P.ground.forEach(s=>{if(s.up){Q.disc.push(s.c);s.c=null;s.up=false;used++}});for(let n=0;n<used;n++){const c=draw();if(c){P.hand.push(c);later2(()=>VFX.cardFly($(c.type==='f'?'.cldeck.f':'.cldeck.s'),pi===Q.view?$('#bnHand'):$('#clTray')),120+n*140)}}});later2(()=>SND.play('draw2'),150);
    Q.res=null;Q.attL=null;Q.defL=null;Q.att=opp(Q.att);Q.phase='place';Q.placeIdx=Q.att;Q.sel=[];
-   Q.P.forEach(P=>{if(!P.ground.some(s=>s.c)&&!P.hand.length){}});
    step();
+   },700);
   },2600);
  }
+ function intro(){const d=document.createElement('div');d.className='clintro';const [a,b]=Q.P;
+  d.innerHTML=`<i class="bar t"></i><i class="bar b"></i><div class="lg">RESPECT WAR</div><div class="vsrow"><div class="pl l"><img src="${a.av}" alt=""><span></span></div><b>VS</b><div class="pl r"><img src="${b.av}" alt=""><span></span></div></div><div class="sub">المواجهة • أول من يوصل ${Q.target} نقاط</div>`;
+  d.querySelector('.l span').textContent=a.name;d.querySelector('.r span').textContent=b.name;$('#fx').appendChild(d);
+  SND.play('turn');later2(()=>{SND.play('crit');VFX.shake(12,.35);const q=VFX.rel(d.querySelector('.vsrow b'));if(q){VFX.burst(q.cx,q.cy,{n:70,speed:11,colors:['#ff5a5a','#5aa8ff','#ffd45a','#fff'],life:.9});VFX.ring(q.cx,q.cy,'#ffd45a',200,.6,6)}},900);
+  setTimeout(()=>d.remove(),2600)}
  function numPop(x,y,t,mode){const d=document.createElement('div');d.className='numpop '+mode;d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';$('#fx').appendChild(d);setTimeout(()=>d.remove(),1400)}
  function resultFx(kind,txt,sub){const d=document.createElement('div');d.className='clres '+kind;d.innerHTML='<b></b><small></small>';d.querySelector('b').textContent=txt;d.querySelector('small').textContent=sub;$('#fx').appendChild(d);setTimeout(()=>d.remove(),2500)}
  function endGame(w){Q.over=true;render();VFX.confetti(true);SND.play('win');
@@ -1575,7 +1622,7 @@ const CL=(()=>{
  function cHTML(c,o={}){
   const at=o.attr||'';
   if(o.back)return `<div class="bc back rwb ${o.slam?'slam':''}" ${at}>${LAUREL}<span>RW</span></div>`;
-  return `<div class="bc f rwc ${c.type==='s'?'act':''} ${c.rar?'k-leg':''} ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''} ${o.fx!=null?'flip3d':''} ${o.slam?'slam':''}" ${o.fx!=null?`style="--fd:${o.fx}s"`:''} data-u="${c.uid}" ${at}><div class="art"><img src="${ART[c.art]}" alt=""></div><span class="rw">RW</span><span class="tg">${c.tag||c.rar||'شخصية'}</span><span class="ba a"><small>ATK</small>${c.atk}</span><span class="ba d"><small>DEF</small>${c.def}</span><div class="nm">${c.name}</div>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
+  return `<div class="bc f rwc ${c.type==='s'?'act':''} ${c.rar?'k-leg':''} ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''} ${o.fx!=null?'flip3d':''} ${o.slam?'slam':''}" ${o.fx!=null?`style="--fd:${o.fx}s"`:''} data-u="${c.uid}" ${at}><div class="art"><img src="${ART[c.art]}" alt=""></div><span class="rw">RW</span><span class="tg">${c.tag||c.rar||'شخصية'}</span><span class="ba a"><small>ATK</small>${c.atk}</span><span class="ba d"><small>DEF</small>${c.def}</span><div class="nm">${c.name}</div>${c.rar?'<span class="holo"></span>':''}<span class="gl"></span>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
  }
 
  function panel(i){const P=Q.P[i],on=actor()===i&&!Q.over;
@@ -1594,7 +1641,7 @@ const CL=(()=>{
   $('#bnHand').style.setProperty('--m',(hand.length>6?Math.max(-100,(880-138*hand.length)/(hand.length-1)):16)+'px');
   $('#bnHand').innerHTML=hand.map(c=>cHTML(c,{pick:place&&empty(me)>0,attr:'data-a="clhand"'})).join('');
   const O=Q.P[o],on=i=>actor()===i&&!Q.over;
-  $('#bnOpp').innerHTML=`<div class="pzp clo ${on(o)?'cur':''}" data-i="${o}"><img src="${O.av}" alt="${esc(O.name)}"><span class="cn">${esc(O.name)}${O.human?'':' 🤖'}</span><span class="rl">${o===Q.att?'⚔️':'🛡'}</span></div>
+  $('#bnOpp').innerHTML=`<div class="pzp clo ${on(o)?'cur':''}" data-i="${o}"><img src="${O.av}" alt="${esc(O.name)}"><span class="cn">${esc(O.name)}${O.human?'':' 🤖'}</span><span class="rl">${o===Q.att?'⚔️':'🛡'}</span>${on(o)&&!O.human&&Q.phase!=='result'?'<div class="think"><i></i><i></i><i></i></div>':''}</div>
    <div id="clTray">${O.hand.slice(0,8).map(()=>'<div class="mb"><i>★</i></div>').join('')}</div><div class="clCnt o">🂠 ${O.hand.length}</div>`;
   $('#bnMe').innerHTML=`<div class="pzp clm ${on(v)?'cur':''}" data-i="${v}"><img src="${me.av}" alt="${esc(me.name)}"><span class="cn">${esc(me.name)}</span><span class="rl">${v===Q.att?'⚔️':'🛡'}</span></div><div class="clCnt m">🂠 ${me.hand.length}</div>`;
   const nF=Q.deck.filter(c=>c.type==='f').length,nS=Q.deck.length-nF;
@@ -1634,6 +1681,9 @@ const CL=(()=>{
   $('#cardD').innerHTML=`<b>${c.type==='f'?'شخصية':'أكشن'} — ${c.tag||''}</b><br>ATK ${c.atk} • DEF ${c.def}<br>في الهجوم يتحسب ATK، وفي الدفاع يتحسب DEF`;$('#ovCard').classList.add('show')});
  return{start,stop,halt,ready,act,isBot:i=>!!(Q&&Q.P[i]&&!Q.P[i].human),get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
 })();
+st.addEventListener('pointermove',e=>{if(!st.classList.contains('cl'))return;const r=st.getBoundingClientRect(),k=r.width/1600;st.style.setProperty('--mx',((e.clientX-r.left)/k)+'px');st.style.setProperty('--my',((e.clientY-r.top)/k)+'px');
+ const c=e.target.closest('#bnHand .bc,#bnMyA .bc,#bnOppA .bc:not(.back)');if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
+ c.style.setProperty('--ry',((px-.5)*22)+'deg');c.style.setProperty('--rx',((.5-py)*18)+'deg');c.style.setProperty('--gx',(px*100)+'%');c.style.setProperty('--gy',(py*100)+'%')});
 const XM=()=>PZ.active?PZ:CL.active?CL:null;
 /* ---------- input ---------- */
 function setupUI(){
