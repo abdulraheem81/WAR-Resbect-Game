@@ -166,6 +166,9 @@ body:has(#cine.chroma) #stage{filter:drop-shadow(5px 0 #ff000088) drop-shadow(-5
 @keyframes rimRun{to{--rimA:360deg}}
 #table{box-shadow:0 20px 60px #000a,0 0 0 2px #e9b94955,0 0 50px #ff6a2a22!important}
 @media (prefers-reduced-motion: reduce){#bgfx *,#table::after{animation:none!important}}
+
+#chatBtn{display:none}#stage.pz #chatBtn{display:block}
+#stage:has(#ovSetup.show) #chatBtn,#stage:has(#ovSetup.show) #stickers,#stage:has(#ovEnd.show) #chatBtn{display:none!important}
 </style>
 </head>
 <body>
