@@ -489,7 +489,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="ov" id="ovSetup"><div class="box">
 <div class="logo rwl" style="font-size:44px;display:inline-block">RESPECT WAR</div>
 
-<div style="font-size:18px;margin:6px 0 10px">بونطو — 1 ضد 1 • اسحب الكروت بإصبعك</div>
+<div style="font-size:18px;margin:6px 0 10px">بونطو — 1 ضد 1 • اسحب الكروت أو اضغط عليها</div>
 <div id="rows"></div>
 <div id="opts"></div>
 <p style="font-size:14px;opacity:.75;text-align:center;margin:6px 0">اضغط «إنسان» أو «كمبيوتر» لتغيير نوع اللاعب. لاعبان بشريان يلعبان على نفس الجهاز بالتناوب.</p>
@@ -1076,14 +1076,14 @@ const PZ=(()=>{
    const atShown=C.resp?(showR?attTotal():`${known}+؟`):known;
    mid=`<div class="wpills"><div class="pill d">🛡 دفاع <b>${defTotal()}</b></div><div class="resp">${C.resp?(showR?cHTML(C.resp):cHTML(C.resp,{back:1})):''}</div><div class="pill a">⚔ هجوم <b>${atShown}</b></div></div>
    <div class="stack">${C.stack.map(e=>`<span class="${e.cancelled?'x':''} b${e.by===C.att?'a':'d'}">${SP[e.k].n}</span>`).join('')}${C.noPeace?'<span class="x">صلح ممنوع</span>':''}${jabalIn()&&activeStack().some(e=>e.k==='tahzeeq')?'<span class="x">الجبل لغى التهزيق</span>':''}${C.resp&&!C.revealed&&showR&&v===C.def?'<span>الحكيم شاف كارت الاحترام</span>':''}</div>`}
-  else mid=`<div class="wpills"><div class="pill d">🛡 دفاع <b>0</b></div><div class="pill a">⚔ هجوم <b>0</b></div></div><div class="dz">اسحب مقاتل مقلوب لهنا عشان تهاجم ⚔</div>`;
+  else mid=`<div class="wpills"><div class="pill d">🛡 دفاع <b>0</b></div><div class="pill a">⚔ هجوم <b>0</b></div></div><div class="dz">اسحب مقاتل مقلوب لهنا أو اضغط «هجمة احترام» ⚔</div>`;
   $('#bnMid').innerHTML=mid;
   // hint + bar + buttons
   let hint='',btns='',bar='';
   if(Z.over)hint='انتهى الماتش';
   else if(a==null)hint='حساب الهجوم والدفاع...';
   else if(!myAct)hint=`${esc(Z.P[a].name)} ${Z.phase==='combat'&&a===C.def?'بيدافع...':'بيفكر...'}`;
-  else if(Z.ui==='burn')hint=`🔥 اسحب ${2-Z.picks.length} كارت من إيدك لسلة الكروت المحروقة عشان تنزّل الأسطورة`;
+  else if(Z.ui==='burn')hint=`🔥 اضغط أو اسحب ${2-Z.picks.length} كارت من إيدك لسلة الكروت المحروقة عشان تنزّل الأسطورة`;
   else if(Z.ui==='swap')hint='اختر مكان في ساحتك: المقلوب يرجع لإيدك، والمكشوف يتحرق';
   else if(Z.ui==='attPick')hint='اختر مقاتل مقلوب فيه هجوم عشان تكشفه وتبدأ الهجمة';
   else if(Z.ui==='scandal')hint='اختر مقاتل مقلوب في ساحة خصمك عشان تفضحه';
@@ -1156,7 +1156,7 @@ const PZ=(()=>{
   const pl=e.target.closest('.wdeck[data-k]');if(pl&&!pl.disabled)return{t:'pile',k:pl.dataset.k,el:pl.querySelector('.bk')||pl};return null}
  function zones(src){const v=Z.view,me=Z.P[v];document.querySelectorAll('.dropok').forEach(e=>e.classList.remove('dropok'));
   if(src.t==='hand'&&Z.ui==='burn'){$('#wTrash')?.classList.add('dropok');return}
-  if(src.t==='hand'){const c=me.hand.find(x=>x.uid===src.u);if(!c)return;if(c.type==='f')document.querySelectorAll('#bnMyA .bnslot').forEach(e=>e.classList.add('dropok'));else{if(c.k!=='fadiha')$('#bnMid').classList.add('dropok');if(c.k==='fadiha')document.querySelectorAll('#bnOppA .bnslot').forEach(e=>{const s=Z.P[opp(v)].arena[+e.dataset.i];if(s.c&&!s.up)e.classList.add('dropok')})}}
+  if(src.t==='hand'){const c=me.hand.find(x=>x.uid===src.u);if(!c)return;if(c.type==='f')document.querySelectorAll('#bnMyA .bnslot').forEach(e=>e.classList.add('dropok'));else{$('#bnMid').classList.add('dropok');if(c.k==='fadiha')document.querySelectorAll('#bnOppA .bnslot').forEach(e=>{const s=Z.P[opp(v)].arena[+e.dataset.i];if(s.c&&!s.up)e.classList.add('dropok')})}}
   else if(src.t==='slot')$('#bnMid').classList.add('dropok');else $('#bnHand').classList.add('dropok')}
  st.addEventListener('dragstart',e=>e.preventDefault());
  st.addEventListener('pointerdown',e=>{if(e.button>0)return;const s=dragSrc(e);if(!s)return;drag={...s,x0:e.clientX,y0:e.clientY,on:false}});
@@ -1197,13 +1197,10 @@ const PZ=(()=>{
  st.addEventListener('pointerdown',e=>{const b=e.target.closest('#bnActs button.sl');if(!b||b.disabled)return;e.preventDefault();const kn=b.querySelector('.knob');const W=b.getBoundingClientRect().width,K=kn.getBoundingClientRect().width;sl={b,kn,x0:e.clientX,max:W-K-8,p:0};b.classList.add('sliding');try{b.setPointerCapture(e.pointerId)}catch(_){}},true);
  addEventListener('pointermove',e=>{if(!sl)return;const k=SR().k;const dx=Math.max(0,Math.min(sl.max,(sl.x0-e.clientX)));sl.p=dx/sl.max;sl.kn.style.transform=`translateX(${-dx/k}px) rotate(${-sl.p*360}deg)`;sl.b.style.setProperty('--p',sl.p);
   if(Math.random()<.5){const q=VFX.rel(sl.kn);if(q)VFX.add({x:q.cx+12,y:q.cy+(Math.random()-.5)*20,vx:1.5+Math.random(),vy:(Math.random()-.5),life:.4,size:2.5,color:'#fff3b0',type:'dot',grav:0})}});
- addEventListener('pointerup',()=>{if(!sl)return;const s=sl;sl=null;s.b.classList.remove('sliding');window.__dragFired=Date.now();
+ addEventListener('pointerup',()=>{if(!sl)return;const s=sl;sl=null;s.b.classList.remove('sliding');if(s.p>.05)window.__dragFired=Date.now();
   if(s.p>.82){const q=VFX.rel(s.b);SND.play('pop');if(q){VFX.ring(q.cx,q.cy,'#ffd45a',120,.4,5);VFX.burst(q.cx,q.cy,{n:30,speed:7,colors:['#fff','#ffd45a','#ff9a2a'],life:.6})}s.b.classList.add('done');setTimeout(()=>{s.b.__ok=1;window.__dragFired=0;s.b.click()},90)}
   else{s.kn.style.transition='transform .3s cubic-bezier(.3,1.6,.5,1)';s.kn.style.transform='';s.b.style.setProperty('--p',0);setTimeout(()=>s.kn.style.transition='',320)}});
- st.addEventListener('click',e=>{const b=e.target.closest('#bnActs button.sl');if(!b)return;if(b.__ok||!e.isTrusted||e.detail===0){b.__ok=0;return}e.stopImmediatePropagation();e.preventDefault();b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');SND.play('error')},true);
- st.addEventListener('click',e=>{if(!e.isTrusted||e.detail===0||!active)return;const el=e.target.closest('[data-a=bnhand],[data-a=bnpile],#bnMyA [data-a=bnslot],#bnOppA [data-a=bnslot]');if(!el)return;
-  if(window.__dragFired&&Date.now()-window.__dragFired<300)return;e.stopImmediatePropagation();e.preventDefault();const w=el.querySelector('.bc')||el;w.classList.remove('wob');void w.offsetWidth;w.classList.add('wob');setTimeout(()=>w.classList.remove('wob'),500);
-  const q=VFX.rel(w);if(q){const tt=document.createElement('div');tt.className='swipeTip';tt.textContent='اسحب الكرت 👆';tt.style.left=q.cx+'px';tt.style.top=(q.y-10)+'px';$('#fx').appendChild(tt);setTimeout(()=>tt.remove(),1300)}SND.play('click')},true);
+ st.addEventListener('click',e=>{const b=e.target.closest('#bnActs button.sl');if(b)b.__ok=0},true);
  /* light that follows the finger + aim arrow */
  addEventListener('pointermove',e=>{if(!active)return;const{r,k}=SR();st.style.setProperty('--lx',((e.clientX-r.left)/k)+'px');st.style.setProperty('--ly',((e.clientY-r.top)/k)+'px');
   const ar=$('#aimArrow');if(drag&&drag.on&&drag.t==='slot'){const{r:R2,k:K}=SR(),sx=drag.sx+drag.w/2,sy=drag.sy+drag.h/2,ex=drag.gx,ey=drag.gy;let a=ar;if(!a){a=document.createElementNS('http://www.w3.org/2000/svg','svg');a.id='aimArrow';a.setAttribute('viewBox','0 0 1600 900');a.innerHTML='<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#ff5a3a"/></marker></defs><path id="aimP" d="" />';$('#fx').appendChild(a)}
@@ -1221,7 +1218,7 @@ const PZ=(()=>{
    if(c.type==='f'){if(slot&&+slot.dataset.o===v){act2('bnswap',{});act2('bnslot',{o:v,i:slot.dataset.i})}else{Z.sel=null;render()}return}
    if(!canPlay(v,c)){SND.play('error');Z.sel=null;render();return}
    if(c.k==='fadiha'&&slot&&+slot.dataset.o!==v){act2('bnplay',{});act2('bnslot',{o:slot.dataset.o,i:slot.dataset.i});return}
-   if(c.k!=='fadiha'&&(mid||slot)){act2('bnplay',{});return}
+   if(mid||slot){act2('bnplay',{});return}
    Z.sel=null;render();return}
   if(d.t==='slot'){if(!(mid||(slot&&+slot.dataset.o!==v)))return;
    if(Z.phase==='main'){if(!canAttack(v)){SND.play('error');return}Z.ui='attPick';act2('bnslot',{o:v,i:d.k});if(Z.ui==='attPick'){Z.ui=null;SND.play('error');render()}return}
