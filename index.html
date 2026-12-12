@@ -43,6 +43,16 @@ button{font-family:inherit;cursor:pointer}
 .dragghost{transition:none}
 .finger{position:absolute;z-index:46;font-size:56px;pointer-events:none;filter:drop-shadow(0 6px 10px #000c);left:0;top:0;animation:finger 2s ease-in-out 2}
 @keyframes finger{0%{transform:translate(calc(var(--x0) - 20px),var(--y0)) scale(1);opacity:0}15%{opacity:1;transform:translate(calc(var(--x0) - 20px),var(--y0)) scale(.85)}75%{transform:translate(calc(var(--x1) - 20px),var(--y1)) scale(.85);opacity:1}100%{transform:translate(calc(var(--x1) - 20px),var(--y1)) scale(1);opacity:0}}
+
+#stage.w1 #felt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 220px at calc(var(--lx,800px) - 240px) calc(var(--ly,450px) - 110px),#ffd45a1c,#0000 70%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff05 46px 48px);z-index:0}
+#stage.w1 #bnHand .bc.dealin{animation:dealin .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes dealin{0%{transform:translate(520px,-420px) rotate(40deg) scale(.5);opacity:0}60%{opacity:1}100%{}}
+.swipeTip{position:absolute;z-index:47;transform:translate(-50%,-100%);background:#120a06ee;border:2px solid var(--gold);color:#ffe9a0;font:800 15px Cairo;padding:4px 12px;border-radius:14px;pointer-events:none;white-space:nowrap;animation:tipUp 1.3s ease-out forwards}
+@keyframes tipUp{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-14px}}
+#aimArrow{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;z-index:44;overflow:visible}
+#aimArrow path#aimP{fill:none;stroke:#ff5a3a;stroke-width:6;stroke-dasharray:14 10;marker-end:url(#ah);filter:drop-shadow(0 0 8px #ff3a1a);animation:aimDash .5s linear infinite}
+@keyframes aimDash{to{stroke-dashoffset:-24}}
+#stage.w1 #wTrash.dropok{box-shadow:0 0 0 3px #ff7a3a,0 0 40px #ff5a1a;animation:zonePulse .8s infinite}
 </style>
 </head>
 <body>
@@ -876,7 +886,7 @@ const PZ=(()=>{
   if(old){if(wasUp)Z.burn.f.push(old);else P.hand.push(old)}
   if(Z.phase!=='setup')spend(i,1);
   log(`${P.name} بدّل مقاتل في الساحة${old&&wasUp?' (المكشوف اتحرق)':''}`);
-  SND.play('deploy');later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){VFX.puff(q.cx,q.cy);VFX.ring(q.cx,q.cy,'#ffd45a',80,.4,3)}},30);
+  SND.play('deploy');if(!P.human)later2(()=>{const pe=seatEl(i);if(pe)VFX.cardFly(pe,slotEl(i,k))},0);later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){VFX.puff(q.cx,q.cy);VFX.ring(q.cx,q.cy,'#ffd45a',80,.4,3)}},30);
  }
  function playSpecial(i,c,target){
   const P=Z.P[i],O=Z.P[opp(i)];P.hand=P.hand.filter(x=>x!==c);Z.burn.s.push(c);spend(i,1);P.st.sp++;
@@ -1048,7 +1058,7 @@ const PZ=(()=>{
   // hand
   const hand=me.hand;
   $('#bnHand').style.setProperty('--m',(hand.length>6?Math.max(-100,(880-138*hand.length)/(hand.length-1)):16)+'px');
-  $('#bnHand').innerHTML=hand.map(c=>{const pk=Z.ui==='burn'&&Z.picks.includes(c.uid);return cHTML(c,{sel:Z.sel===c.uid||pk,attr:'data-a="bnhand"'})}).join('');
+  const seenH=window.__seenH||(window.__seenH=new Set());$('#bnHand').innerHTML=hand.map(c=>{const pk=Z.ui==='burn'&&Z.picks.includes(c.uid);return cHTML(c,{sel:Z.sel===c.uid||pk,attr:'data-a="bnhand"'})}).join('');$('#bnHand').querySelectorAll('.bc[data-u]').forEach((el,ix)=>{const u=+el.dataset.u;if(!seenH.has(u)){seenH.add(u);el.classList.add('dealin');el.style.animationDelay=(ix%6)*60+'ms'}});
   // panels
   const on=i=>actor()===i&&!Z.over;
   const ptsH=p=>`<div class="wpts">${p.pts.map(c=>`<i class="${c.bonus?'bn':''}">${c.bonus?'★':'+'+c.v}</i>`).join('')}${Array.from({length:Math.max(0,Z.target-p.pts.length)},()=>'<i class="e"></i>').join('')}</div>`;
@@ -1073,7 +1083,7 @@ const PZ=(()=>{
   if(Z.over)hint='انتهى الماتش';
   else if(a==null)hint='حساب الهجوم والدفاع...';
   else if(!myAct)hint=`${esc(Z.P[a].name)} ${Z.phase==='combat'&&a===C.def?'بيدافع...':'بيفكر...'}`;
-  else if(Z.ui==='burn')hint=`اختر ${2-Z.picks.length} كارت من إيدك لحرقهم عشان تنزّل الأسطورة`;
+  else if(Z.ui==='burn')hint=`🔥 اسحب ${2-Z.picks.length} كارت من إيدك لسلة الكروت المحروقة عشان تنزّل الأسطورة`;
   else if(Z.ui==='swap')hint='اختر مكان في ساحتك: المقلوب يرجع لإيدك، والمكشوف يتحرق';
   else if(Z.ui==='attPick')hint='اختر مقاتل مقلوب فيه هجوم عشان تكشفه وتبدأ الهجمة';
   else if(Z.ui==='scandal')hint='اختر مقاتل مقلوب في ساحة خصمك عشان تفضحه';
@@ -1127,7 +1137,7 @@ const PZ=(()=>{
    case 'bnradd':if(Z.phase==='radd')useRadd(true);return;
    case 'bnnoradd':if(Z.phase==='radd')useRadd(false);return;
    case 'bnpile':{const k=ds.k;if(k!=='f'&&k!=='s')return;
-    if(Z.ui==='draw2'){const x=draw(k);if(x){me.hand.push(x);SND.play('draw');VFX.cardFly($(`.cldeck[data-k="${k}"]`),$('#bnHand'))}Z.draw2--;if(Z.draw2<=0||(!Z.piles.f.length&&!Z.piles.s.length)){Z.ui=null;if(Z.phase==='combat'){Z.C.passes=0;Z.C.prio=Z.C.prio==='att'?'def':'att';step();return}}render();return}
+    if(Z.ui==='draw2'){const x=draw(k);if(x){me.hand.push(x);SND.play('draw');VFX.cardFly($(`.wdeck[data-k="${k}"]`),$('#bnHand'))}Z.draw2--;if(Z.draw2<=0||(!Z.piles.f.length&&!Z.piles.s.length)){Z.ui=null;if(Z.phase==='combat'){Z.C.passes=0;Z.C.prio=Z.C.prio==='att'?'def':'att';step();return}}render();return}
     if(Z.phase==='draw'&&Z.cur===v){drawTurn(k);render()}return}
    case 'bnslot':{const o=+ds.o,k=+ds.i,s=Z.P[o].arena[k];
     if(Z.ui==='swap'&&o===v&&sel){if(sel.kind==='leg'&&Z.phase!=='setup'){Z.pend={card:sel,k};Z.ui='burn';Z.picks=[];render();return}
@@ -1145,7 +1155,8 @@ const PZ=(()=>{
   const sl=e.target.closest('#bnMyA .bnslot');if(sl){const b=sl.querySelector('.bc');const s=Z.P[v].arena[+sl.dataset.i];if(b&&s.c&&!s.up)return{t:'slot',k:+sl.dataset.i,el:b}}
   const pl=e.target.closest('.wdeck[data-k]');if(pl&&!pl.disabled)return{t:'pile',k:pl.dataset.k,el:pl.querySelector('.bk')||pl};return null}
  function zones(src){const v=Z.view,me=Z.P[v];document.querySelectorAll('.dropok').forEach(e=>e.classList.remove('dropok'));
-  if(src.t==='hand'){const c=me.hand.find(x=>x.uid===src.u);if(!c)return;if(c.type==='f')document.querySelectorAll('#bnMyA .bnslot').forEach(e=>e.classList.add('dropok'));else{$('#bnMid').classList.add('dropok');if(c.k==='fadiha')document.querySelectorAll('#bnOppA .bnslot').forEach(e=>{const s=Z.P[opp(v)].arena[+e.dataset.i];if(s.c&&!s.up)e.classList.add('dropok')})}}
+  if(src.t==='hand'&&Z.ui==='burn'){$('#wTrash')?.classList.add('dropok');return}
+  if(src.t==='hand'){const c=me.hand.find(x=>x.uid===src.u);if(!c)return;if(c.type==='f')document.querySelectorAll('#bnMyA .bnslot').forEach(e=>e.classList.add('dropok'));else{if(c.k!=='fadiha')$('#bnMid').classList.add('dropok');if(c.k==='fadiha')document.querySelectorAll('#bnOppA .bnslot').forEach(e=>{const s=Z.P[opp(v)].arena[+e.dataset.i];if(s.c&&!s.up)e.classList.add('dropok')})}}
   else if(src.t==='slot')$('#bnMid').classList.add('dropok');else $('#bnHand').classList.add('dropok')}
  st.addEventListener('dragstart',e=>e.preventDefault());
  st.addEventListener('pointerdown',e=>{if(e.button>0)return;const s=dragSrc(e);if(!s)return;drag={...s,x0:e.clientX,y0:e.clientY,on:false}});
@@ -1166,7 +1177,7 @@ const PZ=(()=>{
   if(z!==drag.z){document.querySelectorAll('.dropover').forEach(x=>x.classList.remove('dropover'));if(z){z.classList.add('dropover');SND.play('pop')}drag.z=z}});
  function ghostTo(g,q,ok){if(!g)return;g.style.transition='left .22s cubic-bezier(.2,1.4,.4,1),top .22s cubic-bezier(.2,1.4,.4,1),transform .22s,opacity .25s';
   requestAnimationFrame(()=>{g.style.left=q.x+'px';g.style.top=q.y+'px';g.style.transform=ok?'rotate(0) scale(.9)':'rotate(0) scale(1)';if(ok)g.style.opacity='0'});setTimeout(()=>g.remove(),ok?260:300)}
- function flickTarget(d){const h=d.hist||[];if(h.length<2)return null;const a=h[0],b=h[h.length-1],dt=Math.max(1,b.t-a.t),vx=(b.x-a.x)/dt,vy=(b.y-a.y)/dt,sp=Math.hypot(vx,vy);if(sp<.9)return null;
+ function flickTarget(d){const h=d.hist||[];if(h.length<2)return null;const a=h[0],b=h[h.length-1],dt=Math.max(1,b.t-a.t),vx=(b.x-a.x)/dt,vy=(b.y-a.y)/dt,sp=Math.hypot(vx,vy);if(sp<.4||Math.hypot(b.x-a.x,b.y-a.y)<40)return null;
   let best=null,bs=-1;document.querySelectorAll('.dropok').forEach(z=>{const q=VFX.rel(z);if(!q)return;const dx=q.cx-b.x,dy=q.cy-b.y,dist=Math.hypot(dx,dy)||1,cos=(dx*vx+dy*vy)/(dist*sp);if(cos<.8)return;const sc=cos*2-dist/900;if(sc>bs){bs=sc;best=z}});return best}
  addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.on)return;window.__dragFired=Date.now();st.classList.remove('dragging');
   let z=zoneAt(e.clientX,e.clientY),flick=false;if(!z){z=flickTarget(d);flick=!!z}
@@ -1190,6 +1201,14 @@ const PZ=(()=>{
   if(s.p>.82){const q=VFX.rel(s.b);SND.play('pop');if(q){VFX.ring(q.cx,q.cy,'#ffd45a',120,.4,5);VFX.burst(q.cx,q.cy,{n:30,speed:7,colors:['#fff','#ffd45a','#ff9a2a'],life:.6})}s.b.classList.add('done');setTimeout(()=>{s.b.__ok=1;window.__dragFired=0;s.b.click()},90)}
   else{s.kn.style.transition='transform .3s cubic-bezier(.3,1.6,.5,1)';s.kn.style.transform='';s.b.style.setProperty('--p',0);setTimeout(()=>s.kn.style.transition='',320)}});
  st.addEventListener('click',e=>{const b=e.target.closest('#bnActs button.sl');if(!b)return;if(b.__ok||!e.isTrusted||e.detail===0){b.__ok=0;return}e.stopImmediatePropagation();e.preventDefault();b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');SND.play('error')},true);
+ st.addEventListener('click',e=>{if(!e.isTrusted||e.detail===0||!active)return;const el=e.target.closest('[data-a=bnhand],[data-a=bnpile],#bnMyA [data-a=bnslot],#bnOppA [data-a=bnslot]');if(!el)return;
+  if(window.__dragFired&&Date.now()-window.__dragFired<300)return;e.stopImmediatePropagation();e.preventDefault();const w=el.querySelector('.bc')||el;w.classList.remove('wob');void w.offsetWidth;w.classList.add('wob');setTimeout(()=>w.classList.remove('wob'),500);
+  const q=VFX.rel(w);if(q){const tt=document.createElement('div');tt.className='swipeTip';tt.textContent='اسحب الكرت 👆';tt.style.left=q.cx+'px';tt.style.top=(q.y-10)+'px';$('#fx').appendChild(tt);setTimeout(()=>tt.remove(),1300)}SND.play('click')},true);
+ /* light that follows the finger + aim arrow */
+ addEventListener('pointermove',e=>{if(!active)return;const{r,k}=SR();st.style.setProperty('--lx',((e.clientX-r.left)/k)+'px');st.style.setProperty('--ly',((e.clientY-r.top)/k)+'px');
+  const ar=$('#aimArrow');if(drag&&drag.on&&drag.t==='slot'){const{r:R2,k:K}=SR(),sx=drag.sx+drag.w/2,sy=drag.sy+drag.h/2,ex=drag.gx,ey=drag.gy;let a=ar;if(!a){a=document.createElementNS('http://www.w3.org/2000/svg','svg');a.id='aimArrow';a.setAttribute('viewBox','0 0 1600 900');a.innerHTML='<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#ff5a3a"/></marker></defs><path id="aimP" d="" />';$('#fx').appendChild(a)}
+   const mx=(sx+ex)/2,my=Math.min(sy,ey)-120;a.querySelector('#aimP').setAttribute('d',`M${sx},${sy} Q${mx},${my} ${ex},${ey}`)}else if(ar)ar.remove()});
+ addEventListener('pointerup',()=>$('#aimArrow')?.remove());
  /* idle tutorial finger */
  let idleT=0;function idleHint(){clearTimeout(idleT);$('#fx .finger')?.remove();idleT=setTimeout(()=>{if(!active||!Z||Z.over||actor()!==Z.view||!Z.P[Z.view].human||Z.phase==='resolving')return;
   let a=null,b=null;const v=Z.view;if(Z.phase==='main'&&canAttack(v)){a=document.querySelector('#bnMyA .bnslot .bc');b=$('#bnMid')}else if(Z.phase==='setup'){a=$('#bnHand .bc[data-u]');b=document.querySelector('#bnMyA .bnslot')}else if(Z.phase==='main'){a=document.querySelector('.wdeck.glow .bk');b=$('#bnHand')}
@@ -1197,11 +1216,12 @@ const PZ=(()=>{
  ['pointerdown','keydown'].forEach(n=>addEventListener(n,idleHint));
  function dropOn(d,t){const v=Z.view,me=Z.P[v];if(!t)return;
   const slot=t.closest('.bnslot'),mid=t.closest('#bnMid')||t.closest('#felt')&&!slot,hand=t.closest('#bnHand');
+  if(d.t==='hand'&&Z.ui==='burn'){if(t.closest('#wTrash')){act2('bnhand',{u:d.u});const q=VFX.rel($('#wTrash'));if(q){VFX.flames(q.cx,q.cy);SND.play('crash')}}return}
   if(d.t==='hand'){const c=me.hand.find(x=>x.uid===d.u);if(!c)return;Z.ui=null;Z.sel=c.uid;
    if(c.type==='f'){if(slot&&+slot.dataset.o===v){act2('bnswap',{});act2('bnslot',{o:v,i:slot.dataset.i})}else{Z.sel=null;render()}return}
    if(!canPlay(v,c)){SND.play('error');Z.sel=null;render();return}
    if(c.k==='fadiha'&&slot&&+slot.dataset.o!==v){act2('bnplay',{});act2('bnslot',{o:slot.dataset.o,i:slot.dataset.i});return}
-   if(mid||slot){act2('bnplay',{});return}
+   if(c.k!=='fadiha'&&(mid||slot)){act2('bnplay',{});return}
    Z.sel=null;render();return}
   if(d.t==='slot'){if(!(mid||(slot&&+slot.dataset.o!==v)))return;
    if(Z.phase==='main'){if(!canAttack(v)){SND.play('error');return}Z.ui='attPick';act2('bnslot',{o:v,i:d.k});if(Z.ui==='attPick'){Z.ui=null;SND.play('error');render()}return}
