@@ -43,6 +43,22 @@ button{font-family:inherit;cursor:pointer}
 <div id="log" data-a="logx" title="سجل المعركة الكامل"></div>
 <button id="menuBtn" data-a="menu">لعبة جديدة</button><button class="snd" id="musBtn" data-a="mus" title="الموسيقى" aria-label="الموسيقى"></button><button class="snd" id="sfxBtn" data-a="sfx" title="المؤثرات الصوتية" aria-label="المؤثرات الصوتية"></button>
 <button id="helpBtn" data-a="help">؟</button>
+<div id="sndPanel" role="dialog" aria-label="التحكم بالصوت">
+ <div class="sr"><button class="tg" id="tgMus" data-a="togMus" aria-label="تشغيل أو إيقاف الموسيقى"></button><label for="volMus">الموسيقى</label><input type="range" id="volMus" min="0" max="100" step="5"><b id="vMus"></b></div>
+ <div class="sr"><button class="tg" id="tgSfx" data-a="togSfx" aria-label="تشغيل أو إيقاف المؤثرات"></button><label for="volSfx">المؤثرات</label><input type="range" id="volSfx" min="0" max="100" step="5"><b id="vSfx"></b></div>
+ <button class="cl" data-a="closeSnd">تم</button>
+</div>
+<style>
+#sndPanel{position:absolute;right:230px;top:84px;width:360px;padding:16px 18px 12px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(#1c1410,#0c0806);box-shadow:0 14px 40px #000d;z-index:40;display:none;flex-direction:column;gap:12px}
+#sndPanel.show{display:flex}
+#sndPanel .sr{display:flex;align-items:center;gap:10px}
+#sndPanel label{width:78px;font-weight:900;font-size:16px}
+#sndPanel input{flex:1;accent-color:#e9b949;height:28px;cursor:pointer}
+#sndPanel b{width:44px;text-align:center;font-size:15px;color:var(--gold)}
+#sndPanel .tg{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#2a1a08;color:var(--gold);padding:10px;cursor:pointer}
+#sndPanel .tg svg{width:100%;height:100%;fill:currentColor}#sndPanel .tg.off{opacity:.4;border-color:#666;color:#999}
+#sndPanel .cl{align-self:center;height:40px;padding:0 34px;border-radius:20px;border:0;font:900 16px Cairo;background:var(--gold);color:#2a1600;cursor:pointer}
+</style>
 <div id="stickers"><h3>ستيكرز</h3></div>
 <div id="table"><div id="felt"></div></div>
 
@@ -207,7 +223,7 @@ button{font-family:inherit;cursor:pointer}
 .seat.target .slot::after{content:"";position:absolute;inset:-10px;border:3px solid #ff3b3b;border-radius:16px;pointer-events:none;background:linear-gradient(#ff3b3b,#ff3b3b) center/2px 34% no-repeat,linear-gradient(#ff3b3b,#ff3b3b) center/34% 2px no-repeat}
 </style>
 <style>
-#pz{display:none;position:absolute;inset:0}
+#pz{display:none;position:absolute;inset:0;pointer-events:none}#pz>*{pointer-events:auto}#pz>#bnHint{pointer-events:none}
 #stage.pz #pz{display:block}
 #stage.pz #seats,#stage.pz #hand,#stage.pz #hidden,#stage.pz #bar,#stage.pz #center,#stage.pz #decks,#stage.pz #trash,#stage.pz #turn,#stage.pz #acts{display:none}
 .bc{width:110px;height:154px;border-radius:12px;position:relative;flex:none;background:linear-gradient(#f3c75a,#8a5a14);box-shadow:0 6px 14px #000a;transition:transform .15s,box-shadow .15s}
@@ -380,15 +396,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SND=(()=>{
  let ac=null,master,musG,sfxG,nbuf,drone=null,timer=null,step=0,nextT=0,loop=0;
  let musicOn=true,sfxOn=true,tension=0;
- try{const v=JSON.parse(localStorage.getItem('rw-audio')||'{}');if(v.m===false)musicOn=false;if(v.s===false)sfxOn=false}catch(e){}
- const save=()=>{try{localStorage.setItem('rw-audio',JSON.stringify({m:musicOn,s:sfxOn}))}catch(e){}};
+ let musVol=.7,sfxVol=.9;
+ try{const v=JSON.parse(localStorage.getItem('rw-audio')||'{}');if(v.m===false)musicOn=false;if(v.s===false)sfxOn=false;if(typeof v.mv==='number')musVol=v.mv;if(typeof v.sv==='number')sfxVol=v.sv}catch(e){}
+ const save=()=>{try{localStorage.setItem('rw-audio',JSON.stringify({m:musicOn,s:sfxOn,mv:musVol,sv:sfxVol}))}catch(e){}};
  function init(){
   if(ac){if(ac.state==='suspended')ac.resume();return}
   try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
   master=ac.createGain();master.gain.value=.9;master.connect(comp);comp.connect(ac.destination);
-  musG=ac.createGain();musG.gain.value=musicOn?.32:0;musG.connect(master);
-  sfxG=ac.createGain();sfxG.gain.value=sfxOn?1:0;sfxG.connect(master);
+  musG=ac.createGain();musG.gain.value=musicOn?.46*musVol:0;musG.connect(master);
+  sfxG=ac.createGain();sfxG.gain.value=sfxOn?sfxVol:0;sfxG.connect(master);
   nbuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   startMusic();
  }
@@ -471,17 +488,23 @@ const SND=(()=>{
   lead:t=>tone(440,t,.4,{type:'sawtooth',lp:1500,v:.08,a:.05})
  };
  function play(n,delay=0){if(!ac||!sfxOn||!FX[n])return;try{FX[n](ac.currentTime+.01+delay)}catch(e){}}
- function setMusic(on){musicOn=on;save();if(!ac)return;musG.gain.setTargetAtTime(on?.32:0,ac.currentTime,.3);on?startMusic():setTimeout(()=>!musicOn&&stopMusic(),1200)}
- function setSfx(on){sfxOn=on;save();if(ac)sfxG.gain.value=on?1:0}
- return{init,play,setMusic,setSfx,get music(){return musicOn},get sfx(){return sfxOn},tense(){tension=2}};
+ function setMusic(on){musicOn=on;save();if(!ac)return;musG.gain.setTargetAtTime(on?.46*musVol:0,ac.currentTime,.3);on?startMusic():setTimeout(()=>!musicOn&&stopMusic(),1200)}
+ function setSfx(on){sfxOn=on;save();if(ac)sfxG.gain.value=on?sfxVol:0}
+ function setMusVol(v){musVol=v;save();if(v>0&&!musicOn){setMusic(true);return}if(ac&&musicOn)musG.gain.setTargetAtTime(.46*v,ac.currentTime,.05)}
+ function setSfxVol(v){sfxVol=v;save();if(v>0&&!sfxOn)sfxOn=true;if(ac)sfxG.gain.value=sfxOn?v:0}
+ return{init,play,setMusic,setSfx,setMusVol,setSfxVol,get musVol(){return musVol},get sfxVol(){return sfxVol},get music(){return musicOn},get sfx(){return sfxOn},tense(){tension=2}};
 })();
 const ICO_MUS='<svg viewBox="0 0 24 24"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h8V3z"/></svg>',
  ICO_SFX='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM15 8a5 5 0 0 1 0 8M17.5 5a9 9 0 0 1 0 14" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 9h4l5-5v16l-5-5H3z"/></svg>';
 function audioUI(){
+ {const tm=document.getElementById('tgMus'),ts=document.getElementById('tgSfx');if(tm){tm.innerHTML=ICO_MUS;ts.innerHTML=ICO_SFX;tm.classList.toggle('off',!SND.music);ts.classList.toggle('off',!SND.sfx);const vm=$('#volMus'),vs=$('#volSfx');if(document.activeElement!==vm)vm.value=Math.round(SND.musVol*100);if(document.activeElement!==vs)vs.value=Math.round(SND.sfxVol*100);$('#vMus').textContent=SND.music?vm.value+'%':'صامت';$('#vSfx').textContent=SND.sfx?vs.value+'%':'صامت'}}
  const m=$('#musBtn'),s=$('#sfxBtn');m.innerHTML=ICO_MUS;s.innerHTML=ICO_SFX;
  m.classList.toggle('off',!SND.music);s.classList.toggle('off',!SND.sfx);
 }
 audioUI();
+$('#volMus').addEventListener('input',e=>{SND.init();SND.setMusVol(e.target.value/100);audioUI()});
+$('#volSfx').addEventListener('input',e=>{SND.init();SND.setSfxVol(e.target.value/100);audioUI()});
+$('#volSfx').addEventListener('change',()=>SND.play('hit'));
 
 $('#stickers').insertAdjacentHTML('beforeend',STK.map((s,i)=>`<button data-a="stk" data-v="${i}"><img src="${ART[s]}" alt="ستيكر"></button>`).join(''));
 
@@ -1298,8 +1321,10 @@ st.addEventListener('click',e=>{
  SND.init();
  if(PZ.active&&a&&a.startsWith('bn')){if(a!=='bnhand'&&a!=='bnslot'&&a!=='bnpile')SND.play('click');PZ.act(a,el.dataset);return}
  if(a==='ready'&&PZ.active){PZ.ready();return}
- if(a==='mus'){SND.setMusic(!SND.music);audioUI();return}
- if(a==='sfx'){SND.setSfx(!SND.sfx);audioUI();SND.play('click');return}
+ if(a==='mus'||a==='sfx'){$('#sndPanel').classList.toggle('show');audioUI();return}
+ if(a==='togMus'){SND.setMusic(!SND.music);audioUI();return}
+ if(a==='togSfx'){SND.setSfx(!SND.sfx);audioUI();SND.play('click');return}
+ if(a==='closeSnd'){$('#sndPanel').classList.remove('show');return}
  if(['opt','logx','closeLog','closeCard','cnt','type','help','closeHelp','unsel','menu','ready','next','end','attack','use'].includes(a)||el.closest('#hand .card'))SND.play('click');
  if(a==='opt'){const k=el.dataset.k,v=el.dataset.v;cfg[k]=isNaN(+v)?v:+v;saveCfg();setupUI();return}
  if(a==='logx'){$('#logList').innerHTML=PZ.active?PZ.hist().slice().reverse().map(t=>`<li>${esc(t)}</li>`).join(''):G?G.hist.slice().reverse().map(t=>`<li>${esc(t)}</li>`).join(''):'';$('#ovLog').classList.add('show');return}
