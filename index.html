@@ -368,13 +368,35 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.pwipe .band{animation-duration:.01s}}
 </style>
 <style>#log{display:none!important}</style>
+<style>
+#stage.bn .bnslot.used .bc{opacity:.5;filter:grayscale(.5)}
+#stage.bn .bnslot.ina .bc,#stage.bn .bnslot.ind .bc{opacity:1;filter:none}
+#stage.bn .bnslot .spent{bottom:-22px;color:#e9b949cc}
+#stage.bn #bnActs button{font-size:28px;height:88px}
+#stage.bn #bnActs button.end{font-size:17px;height:48px}
+#stage.bn button.cldeck{font-family:Cairo;color:#fff;cursor:pointer}
+#stage.bn button.cldeck:disabled{cursor:default}
+#stage.bn .cldeck.glow{animation:dkg 1.1s ease-in-out infinite}
+@keyframes dkg{50%{transform:rotate(-8deg) translateY(-8px);filter:drop-shadow(0 0 18px #ffd45a)}}
+#stage.bn .cldeck.r{left:276px;top:150px;width:138px;height:180px;transform:none;border-color:#e9b949;background:radial-gradient(circle,#8a5a14,#2a1600);justify-content:center}
+#stage.bn .cldeck.r b{font-size:24px;color:#ffd45a}#stage.bn .cldeck.r em{font-size:22px}
+#stage.bn #clTrash{top:358px}
+#stage.bn #bnMid{flex-wrap:nowrap}
+#stage.bn #bnMid .resp{width:84px;height:56px;position:relative;z-index:3}
+#stage.bn #bnMid .resp .bc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);margin:0;box-shadow:0 0 0 3px #ffd45a,0 0 30px #e9b949,0 10px 20px #000}
+#stage.bn #bnMid .stack{position:absolute;left:0;right:0;top:-30px;margin:0}
+#stage.bn #bnBar{left:470px;top:648px;width:930px}
+.mvp{position:absolute;left:50%;transform:translateX(-50%);bottom:-44px;display:flex;gap:6px;background:#000b;border:1px solid #e9b94988;border-radius:12px;padding:4px 8px}
+.mvp i{width:13px;height:13px;border-radius:50%;background:#333;border:1px solid #777}.mvp i.on{background:#7dffb4;box-shadow:0 0 8px #7dffb4}
+#stage.bn .pzp.clm .mvp{bottom:auto;top:-30px}#stage.bn .pzp.clo .mvp{bottom:-54px}
+</style>
 <div id="pz"><div id="clAmb"><div class="fog f1"></div><div class="fog f2"></div><i style="left:260px;top:300px;animation-delay:0.00s"></i><i style="left:397px;top:353px;animation-delay:0.37s"></i><i style="left:534px;top:406px;animation-delay:0.74s"></i><i style="left:671px;top:349px;animation-delay:1.11s"></i><i style="left:808px;top:402px;animation-delay:1.48s"></i><i style="left:945px;top:345px;animation-delay:1.85s"></i><i style="left:1082px;top:398px;animation-delay:2.22s"></i><i style="left:1219px;top:341px;animation-delay:2.59s"></i><i style="left:1356px;top:394px;animation-delay:2.96s"></i><i style="left:393px;top:337px;animation-delay:0.33s"></i><i style="left:530px;top:390px;animation-delay:0.70s"></i><i style="left:667px;top:333px;animation-delay:1.07s"></i><i style="left:804px;top:386px;animation-delay:1.44s"></i><i style="left:941px;top:329px;animation-delay:1.81s"></i><i style="left:1078px;top:382px;animation-delay:2.18s"></i><i style="left:1215px;top:325px;animation-delay:2.55s"></i><i style="left:1352px;top:378px;animation-delay:2.92s"></i><i style="left:389px;top:321px;animation-delay:0.29s"></i><i style="left:526px;top:374px;animation-delay:0.66s"></i><i style="left:663px;top:317px;animation-delay:1.03s"></i><i style="left:800px;top:370px;animation-delay:1.40s"></i><i style="left:937px;top:313px;animation-delay:1.77s"></i><i style="left:1074px;top:366px;animation-delay:2.14s"></i><i style="left:1211px;top:309px;animation-delay:2.51s"></i><i style="left:1348px;top:362px;animation-delay:2.88s"></i><i style="left:385px;top:305px;animation-delay:0.25s"></i><i style="left:522px;top:358px;animation-delay:0.62s"></i><i style="left:659px;top:301px;animation-delay:0.99s"></i><i style="left:796px;top:354px;animation-delay:1.36s"></i><i style="left:933px;top:407px;animation-delay:1.73s"></i><div id="clHeli"><svg viewBox="0 0 96 34" aria-hidden="true"><g fill="#0a0204"><ellipse cx="50" cy="20" rx="20" ry="8"/><rect x="8" y="17" width="30" height="4"/><rect x="4" y="10" width="6" height="10"/><rect x="18" y="6" width="64" height="2.5"/><rect x="48" y="7" width="3" height="6"/><rect x="40" y="28" width="22" height="2"/></g></svg><b></b></div></div><div id="clSpot"></div><div id="bnOppA" class="bnrow"></div><div id="bnMid"></div><div id="bnMyA" class="bnrow"></div><div id="bnHint"></div><div id="bnBar"></div><div id="bnHand"></div><div id="bnOpp"></div><div id="bnMe"></div><div id="bnPiles"></div><div id="bnActs"></div></div>
 <canvas id="vfx" width="1600" height="900"></canvas><div id="vign"></div>
 <div id="fx"></div>
 <div class="ov" id="ovSetup"><div class="box">
 <div class="logo rwl" style="font-size:44px;display:inline-block">RESPECT WAR</div>
 
-<div style="font-size:18px;margin:6px 0 10px">المواجهة 1×1</div>
+<div style="font-size:18px;margin:6px 0 10px">المواجهة 1×1 — قواعد بونطو</div>
 <div id="rows"></div>
 <div id="opts"></div>
 <p style="font-size:14px;opacity:.75;text-align:center;margin:6px 0">اضغط «إنسان» أو «كمبيوتر» لتغيير نوع اللاعب. لاعبان بشريان يلعبان على نفس الجهاز بالتناوب.</p>
@@ -385,14 +407,18 @@ button{font-family:inherit;cursor:pointer}
 <div class="ov" id="ovLog"><div class="box"><h2>📜 سجل المعركة</h2><ul id="logList"></ul><button class="big" data-a="closeLog">إغلاق</button></div></div>
 <div class="ov" id="ovCard"><div class="box" style="width:560px"><div id="cardBig"></div><h2 id="cardN"></h2><p id="cardD" style="text-align:center"></p><button class="big" data-a="closeCard">إغلاق</button></div></div>
 <div class="ov" id="ovHelp"><div class="box">
-<h2>طريقة اللعب — المواجهة 1×1</h2>
+<h2>طريقة اللعب — قواعد بونطو</h2>
 <ul>
-<li>كل لاعب ينزّل <b>5 كروت مقلوبة</b> على الأرض من إيده (شخصيات وكروت أكشن).</li>
-<li><b>الهجوم:</b> المهاجم عنده 3 حركات — يكشف حتى 3 كروت: شخصيات + <b>كرت أكشن واحد</b> بحد أقصى. مجموع الهجوم = ATK كل الكروت المكشوفة.</li>
-<li><b>الدفاع:</b> المدافع يكشف كروته (حتى 3)، ومجموع الدفاع = DEF كل الكروت المكشوفة.</li>
-<li><b>النتيجة:</b> الدفاع أكبر ← الدفاع صمد ونقطة للمدافع. متساوي ← <b>تعادل</b>. أقل ← الهجوم انتصر ونقطة للمهاجم.</li>
-<li>الكروت المكشوفة تتحرق وتروح للمستبعدة، كل لاعب يسحب بدلها وينزّل كروت جديدة، والأدوار تتبدل. أول من يوصل 5 نقاط (أو 7) يكسب.</li>
-<li>أرسل <b>ستيكرز</b> لخصمك في أي وقت! اضغط مطولاً (أو بالزر الأيمن) على أي كرت لعرض تفاصيله.</li>
+<li>كل زعيم عنده <b>5 مقاتلين مقلوبين</b> في الساحة، وفي إيده مقاتلين وكروت خاصة. أول زعيم يجمع <b>5 نقاط احترام</b> (أو 7) يكسب.</li>
+<li><b>التسخين:</b> قبل البداية بدّل مقاتلين من إيدك مع الساحة مجاناً.</li>
+<li><b>بداية الدور:</b> اسحب كارتين من «مقاتلين» أو «خاصة». بعدها عندك <b>3 حركات</b>: تبديل مقاتل (1) • كارت خاص (1) • هجمة احترام (2).</li>
+<li><b>التبديل:</b> المقاتل الجديد ينزل مقلوب. لو اللي في الساحة مقلوب يرجع لإيدك، ولو مكشوف يتحرق. الأسطورة تحتاج حرق كارتين من إيدك.</li>
+<li><b>الهجمة:</b> اكشف مهاجم مقلوب واسحب كارت احترام مقلوب. خصمك يرد بكشف مدافعين أو كروت خاصة (3 حركات)، وانت ترد بحركاتك الباقية، بالتناوب لحد ما الاتنين يمرروا.</li>
+<li><b>الحساب:</b> الهجوم = المهاجمين + كارت الاحترام + الخاصة. الدفاع = المدافعين + الخاصة. لو الهجوم أكبر تاخد كارت الاحترام كنقطة، ولو أقل أو يساوي يتحرق.</li>
+<li><b>عيب!</b> الهجمة تفشل فوراً وتخسر نقطة. المقاتلين اللي اتكشفوا يفضلوا مكشوفين — بدّلهم بذكاء.</li>
+<li><b>الأساطير:</b> الزعيم الكبير (نقطتين) • أبو الهيبة (ممنوع الصلح) • المعلّم (كارت خاص مجاني) • ابن البلد (كشف مجاني) • الجبل (يلغي التهزيق) • السند (كارتين لو الدفاع نجح) • الحكيم (يشوف كارت الاحترام) • الحارس العجوز (كشف مجاني).</li>
+<li><b>الكروت الخاصة:</b> تهزيق +2 هجوم • ثبات +2 دفاع • تجاهل يلغي آخر كارت • دعم الجماعة كارتين • فضيحة تكشف مقاتل للخصم • صلح يلغي الهجمة • خيانة تسرق كارت • رد الاعتبار ياخد احترام الهجمة الفاشلة.</li>
+<li>اضغط مطولاً (أو بالزر الأيمن) على أي كرت لعرض تفاصيله. وأرسل ستيكرز لخصمك في أي وقت!</li>
 </ul>
 <button class="big" data-a="closeHelp">فهمت</button>
 </div></div>
@@ -642,6 +668,403 @@ function sticker(i,k){
  b.style.left=(s.classList.contains('pzp')&&s.offsetLeft>800?s.offsetLeft-160:s.offsetLeft+10)+'px';b.style.top=(s.offsetTop<200?s.offsetTop+128:Math.max(10,s.offsetTop-110))+'px';
  $('#fx').appendChild(b);setTimeout(()=>b.remove(),2500);SND.play('pop');
 }
+const FX=()=>CL.fx;
+let lpFired=false;
+/* ---------- ماتش بونطو: قواعد حرب الاحترام (1 ضد 1) ---------- */
+const PZ=(()=>{
+ const LEG=[
+  {id:'boss',name:'الزعيم الكبير',atk:6,def:0,art:'leader',ab:'لو الهجمة نجحت، بتاخد نقطتين احترام بدل نقطة'},
+  {id:'hiba',name:'أبو الهيبة',atk:6,def:0,art:'s1',ab:'لما يتكشف، الخصم ما يقدرش يلعب كارت «صلح»'},
+  {id:'moallem',name:'المعلّم',atk:5,def:0,art:'s4',ab:'لما يتكشف، اسحب كارت خاص مجاني'},
+  {id:'balad',name:'ابن البلد',atk:5,def:0,art:'s2',ab:'ما بيحسبش كحركة لما تكشفه في الهجوم'},
+  {id:'jabal',name:'الجبل',atk:0,def:6,art:'s3',ab:'الكروت الخاصة اللي بتزود الهجوم تتلغي في الهجمة دي'},
+  {id:'sanad',name:'السند',atk:0,def:6,art:'s6',ab:'لو الدفاع نجح، اسحب كارتين'},
+  {id:'hakim',name:'الحكيم',atk:0,def:5,art:'s5',ab:'يقدر يشوف كارت الاحترام قبل ما تقرر تكشف دفاعك'},
+  {id:'old',name:'الحارس العجوز',atk:0,def:5,art:'guard',ab:'ما بيحسبش كحركة لما تكشفه في الدفاع'}];
+ const SP={
+  tahzeeq:{n:'تهزيق',c:5,t:'+2 للهجوم',w:'att'},
+  thabat:{n:'ثبات',c:5,t:'+2 للدفاع',w:'def'},
+  tajahul:{n:'تجاهل',c:4,t:'يلغي آخر كارت خاص اتلعب',w:'combat'},
+  daam:{n:'دعم الجماعة',c:4,t:'اسحب كارتين من أي مجموعة',w:'any'},
+  fadiha:{n:'فضيحة',c:3,t:'اكشف مقاتل مقلوب في ساحة خصمك',w:'any'},
+  sulh:{n:'صلح',c:3,t:'يلغي الهجمة كلها، والاحترام يرجع للمجموعة',w:'def'},
+  khiyana:{n:'خيانة',c:3,t:'اسحب كارت عشوائي من إيد خصمك',w:'any'},
+  radd:{n:'رد الاعتبار',c:3,t:'لما هجمة خصمك تفشل: خد كارت الاحترام كنقطة',w:'after'}};
+ const SIC={
+  tahzeeq:'<path d="M58 6L18 56h26l-8 38 46-56H54z"/>',
+  thabat:'<path d="M50 8l34 12v26c0 22-15 38-34 46C31 84 16 68 16 46V20z"/>',
+  tajahul:'<circle cx="50" cy="50" r="32" fill="none" stroke="#ffd45a" stroke-width="10"/><path d="M28 28l44 44" stroke="#ffd45a" stroke-width="10"/>',
+  daam:'<rect x="16" y="24" width="40" height="56" rx="6" transform="rotate(-12 36 52)"/><rect x="44" y="20" width="40" height="56" rx="6" fill="#c8892b" transform="rotate(10 64 48)"/>',
+  fadiha:'<path d="M8 50q42-46 84 0-42 46-84 0z"/><circle cx="50" cy="50" r="17" fill="#1b0b38"/><circle cx="50" cy="50" r="7"/>',
+  sulh:'<path d="M26 10v82" stroke="#ffd45a" stroke-width="7"/><path d="M30 14c16-8 28 8 46 0v36c-18 8-30-8-46 0z" fill="#fff"/>',
+  khiyana:'<path d="M50 6l9 50H41z"/><rect x="30" y="56" width="40" height="8" rx="3" fill="#c8892b"/><rect x="45" y="64" width="10" height="26" rx="3" fill="#c8892b"/>',
+  radd:'<path d="M14 72l6-44 18 22 12-30 12 30 18-22 6 44z"/><rect x="14" y="76" width="72" height="10" rx="3"/>'};
+ const KN={att:'مهاجم',def:'مدافع',all:'شامل',leg:'أسطورة'};
+ let Z=null,active=false,tok=0;
+ const later2=(f,ms)=>{const T=tok;setTimeout(()=>{if(T===tok&&active)f()},ms)};
+ /* ---- decks ---- */
+ function buildF(){const d=[],add=(n,o)=>{for(let i=0;i<n;i++)d.push({type:'f',...o,uid:++uid})};
+  add(8,{kind:'att',atk:3,def:0,name:'مهاجم',art:'sniper'});add(7,{kind:'att',atk:4,def:0,name:'مهاجم',art:'soldier'});add(5,{kind:'att',atk:5,def:0,name:'مهاجم',art:'nomad'});
+  add(8,{kind:'def',atk:0,def:3,name:'مدافع',art:'mask'});add(7,{kind:'def',atk:0,def:4,name:'مدافع',art:'mask'});add(5,{kind:'def',atk:0,def:5,name:'مدافع',art:'mask'});
+  add(12,{kind:'all',atk:2,def:2,name:'مقاتل شامل',art:'recon'});
+  LEG.forEach(l=>d.push({type:'f',kind:'leg',atk:l.atk,def:l.def,name:l.name,art:l.art,leg:l.id,ab:l.ab,uid:++uid}));
+  return shuf(d)}
+ function buildS(){const d=[];for(const k in SP)for(let i=0;i<SP[k].c;i++)d.push({type:'s',k,uid:++uid});return shuf(d)}
+ function buildR(){const d=[];[[1,5],[2,5],[3,5],[4,3],[5,2]].forEach(([v,n])=>{for(let i=0;i<n;i++)d.push({type:'r',v,uid:++uid})});d.push({type:'r',v:0,eib:true,uid:++uid},{type:'r',v:0,eib:true,uid:++uid});return shuf(d)}
+ function draw(k){const p=Z.piles[k];if(!p.length&&k!=='r'&&Z.burn[k].length){p.push(...shuf(Z.burn[k]));Z.burn[k]=[];log(`🔄 الكروت المحروقة رجعت لمجموعة ${k==='f'?'المقاتلين':'الكروت الخاصة'}`)}return p.pop()||null}
+ const opp=i=>1-i;
+ const isLeg=(c,id)=>c&&c.leg===id;
+ function log(t){Z.hist.push(t);Z.log.push(t);if(Z.log.length>3)Z.log.shift();$('#log').innerHTML=Z.log.map(x=>`<div>${esc(x)}</div>`).join('')}
+ /* ---- start ---- */
+ function start(){
+  active=true;tok++;st.classList.add('pz','cl','bn');FX().skyline(true);
+  const seats=cfg.seats.slice(0,2);
+  Z={P:seats.map((s,i)=>({name:s.name||('زعيم '+(i+1)),human:!!s.h,av:ART[AVS[i]],arena:[],hand:[],pts:[],st:{att:0,win:0,fail:0,sp:0,def:0}})),
+   piles:{f:buildF(),s:buildS(),r:buildR()},burn:{f:[],s:[],r:[]},cur:0,phase:'setup',setupIdx:0,moves:0,drawn:0,C:null,ui:null,sel:null,picks:[],target:cfg.pts||5,over:false,log:[],hist:[],flip:null};
+  Z.humans=Z.P.filter(p=>p.human).length;Z.view=Math.max(0,Z.P.findIndex(p=>p.human));
+  Z.P.forEach(P=>{for(let i=0;i<5;i++){let c=draw('f');while(c.kind==='leg'){Z.piles.f.splice(Math.random()*Z.piles.f.length|0,0,c);c=draw('f')}P.arena.push({c,up:false})}
+   P.hand.push(draw('f'),draw('f'),draw('s'),draw('s'),draw('s'))});
+  log(`ماتش بونطو! أول زعيم يجمع ${Z.target} نقاط احترام يكسب`);
+  FX().intro(Z.P[0],Z.P[1],`قواعد بونطو • أول زعيم يجمع ${Z.target} نقاط`);
+  if(cfg.n!==2)log('ملاحظة: ماتش بونطو للاعبين اثنين فقط — لعب أول مقعدين');
+  later2(()=>{FX().phaseWipe('مرحلة التسخين','بدّل مقاتلين من إيدك مع الساحة مجاناً','place');step()},2600);
+ }
+ function stop(){active=false;tok++;st.classList.remove('pz','cl','bn');delete st.dataset.ph;FX().skyline(false);FX().camZoom(1,10)}
+ function halt(){tok++}
+ /* ---- helpers ---- */
+ const actor=()=>{if(!Z||Z.over||Z.phase==='resolving')return null;if(Z.phase==='setup')return Z.setupIdx;if(Z.phase==='combat')return Z.C.prio==='att'?Z.C.att:Z.C.def;if(Z.phase==='radd')return Z.C.def;return Z.cur};
+ const movesOf=i=>Z.C&&i===Z.C.def?Z.C.defMoves:Z.moves;
+ function spend(i,n){if(Z.C&&i===Z.C.def)Z.C.defMoves-=n;else Z.moves-=n}
+ const attCost=s=>isLeg(s.c,'balad')?0:1, defCost=s=>isLeg(s.c,'old')?0:1;
+ function eligible(i,s){if(!s.c||s.up)return false;if(Z.phase==='combat'){if(i===Z.C.att)return s.c.atk>0&&movesOf(i)>=attCost(s);return s.c.def>0&&movesOf(i)>=defCost(s)}return false}
+ function attackSlots(i){return Z.P[i].arena.map((s,k)=>({s,k})).filter(({s})=>s.c&&!s.up&&s.c.atk>0&&Z.moves>=attCost(s)+1)}
+ const canAttack=i=>Z.phase==='main'&&Z.cur===i&&Z.piles.r.length>0&&attackSlots(i).length>0;
+ const activeStack=()=>Z.C?Z.C.stack.filter(e=>!e.cancelled):[];
+ const jabalIn=()=>Z.C&&Z.C.defenders.some(k=>isLeg(Z.P[Z.C.def].arena[k].c,'jabal'));
+ const hakimIn=i=>Z.P[i].arena.some(s=>isLeg(s.c,'hakim'));
+ function attFighters(){return Z.C.attackers.reduce((a,k)=>a+Z.P[Z.C.att].arena[k].c.atk,0)}
+ function attBoost(){return jabalIn()?0:activeStack().filter(e=>e.k==='tahzeeq').length*2}
+ const attTotal=()=>attFighters()+attBoost()+(Z.C.resp?Z.C.resp.v:0);
+ const defTotal=()=>Z.C.defenders.reduce((a,k)=>a+Z.P[Z.C.def].arena[k].c.def,0)+activeStack().filter(e=>e.k==='thabat').length*2;
+ const peaceOn=()=>!Z.C.noPeace&&activeStack().some(e=>e.k==='sulh');
+ const ptsCount=P=>P.pts.length, ptsVal=P=>P.pts.reduce((a,c)=>a+(c.v||0),0);
+ function canPlay(i,c){
+  if(c.type!=='s')return false;const w=SP[c.k].w,P=Z.P[i],O=Z.P[opp(i)];
+  const anyOk=c.k==='daam'||(c.k==='fadiha'&&O.arena.some(s=>s.c&&!s.up))||(c.k==='khiyana'&&O.hand.length>0);
+  if(Z.phase==='main'&&Z.cur===i&&Z.moves>=1)return w==='any'&&anyOk;
+  if(Z.phase==='combat'&&actor()===i&&movesOf(i)>=1){
+   if(w==='any')return anyOk;
+   if(c.k==='tahzeeq')return i===Z.C.att&&!jabalIn();
+   if(c.k==='thabat')return i===Z.C.def;
+   if(c.k==='sulh')return i===Z.C.def&&!Z.C.noPeace&&!peaceOn();
+   if(c.k==='tajahul')return activeStack().length>0;
+  }
+  return false;
+ }
+ function hasAction(i){if(Z.P[i].arena.some(s=>eligible(i,s)))return true;return movesOf(i)>=1&&Z.P[i].hand.some(c=>canPlay(i,c))}
+ /* ---- flow ---- */
+ function step(){
+  if(!active||Z.over)return;
+  const a=actor();if(a==null)return;
+  if(Z.phase==='combat'&&!hasAction(a)){render();later2(()=>pass(a,true),Z.P[a].human?500:250);return}
+  const P=Z.P[a];
+  if(P.human){if(Z.humans>1&&Z.view!==a){render();showPass(a);return}Z.view=a;render();return}
+  render();later2(()=>bot(a),Z.humans?800:350);
+ }
+ function showPass(a){$('#passT').textContent=(Z.phase==='combat'&&a===Z.C.def?'اتهاجمت! دور ':'دور ')+Z.P[a].name;$('#passAv').innerHTML=`<img src="${Z.P[a].av}" style="width:110px;height:110px;border-radius:50%;border:4px solid var(--gold);object-fit:cover" alt="">`;$('#ovPass').classList.add('show');SND.play('turn')}
+ function ready(){$('#ovPass').classList.remove('show');Z.view=actor();render()}
+ function setupDone(){Z.setupIdx++;if(Z.setupIdx>1){log(`🔔 بدأ الماتش — ${Z.P[0].name} يبدأ`);beginTurn(0)}else step()}
+ function beginTurn(i){
+  Z.cur=i;Z.phase='draw';Z.drawn=0;Z.moves=3;Z.ui=null;Z.sel=null;
+  if(!Z.piles.r.length){endByPile();return}
+  {const pv=Z.lastCur;Z.lastCur=i;if(pv!=null&&pv!==i){const oa=$(`.pzp[data-i="${pv}"]`),na=$(`.pzp[data-i="${i}"]`);FX().token(oa,na)}FX().phaseWipe('دور '+Z.P[i].name,'اسحب كارتين وبعدين عندك 3 حركات','place')}
+  step();
+ }
+ function drawTurn(k){const P=Z.P[Z.cur],c=draw(k);if(c){P.hand.push(c);SND.play('draw');VFX.cardFly($(`.cldeck[data-k="${k}"]`),P.human&&Z.view===Z.cur?$('#bnHand'):$(`.pzp[data-i="${Z.cur}"]`))}
+  Z.drawn++;if(Z.drawn>=2||(!Z.piles.f.length&&!Z.piles.s.length&&!Z.burn.f.length&&!Z.burn.s.length)){Z.phase='main';log(`${P.name} سحب كارتين`)}}
+ function endTurn(){Z.ui=null;Z.sel=null;log(`${Z.P[Z.cur].name} أنهى دوره`);beginTurn(opp(Z.cur))}
+ /* ---- moves ---- */
+ function swapIn(i,card,k,burnUids){
+  const P=Z.P[i],slot=P.arena[k],old=slot.c,wasUp=slot.up;
+  if(burnUids){burnUids.forEach(u=>{const j=P.hand.findIndex(x=>x.uid===u);if(j>=0){const c=P.hand.splice(j,1)[0];Z.burn[c.type==='s'?'s':'f'].push(c)}});log(`🔥 ${P.name} حرق كارتين عشان ينزّل أسطورة`)}
+  P.hand=P.hand.filter(x=>x!==card);slot.c=card;slot.up=false;
+  if(old){if(wasUp)Z.burn.f.push(old);else P.hand.push(old)}
+  if(Z.phase!=='setup')spend(i,1);
+  log(`${P.name} بدّل مقاتل في الساحة${old&&wasUp?' (المكشوف اتحرق)':''}`);
+  SND.play('deploy');later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){VFX.puff(q.cx,q.cy);VFX.ring(q.cx,q.cy,'#ffd45a',80,.4,3)}},30);
+ }
+ function playSpecial(i,c,target){
+  const P=Z.P[i],O=Z.P[opp(i)];P.hand=P.hand.filter(x=>x!==c);Z.burn.s.push(c);spend(i,1);P.st.sp++;
+  const nm=SP[c.k].n,me=$(`.pzp[data-i="${i}"]`);
+  switch(c.k){
+   case 'tahzeeq':case 'thabat':case 'sulh':Z.C.stack.push({k:c.k,by:i,cancelled:false});
+    log(`${P.name} لعب «${nm}»`);
+    if(c.k==='sulh'){SND.play('heal');VFX.flash('255,255,255',.35);FX().phaseWipe('صلح!','الهجمة هتتلغي لو محدش رد','def')}
+    else{SND.play(c.k==='tahzeeq'?'reload':'armor');const q=VFX.rel($(c.k==='tahzeeq'?'#bnMid .side.att':'#bnMid .side.def'));if(q)c.k==='tahzeeq'?VFX.flames(q.cx,q.cy):VFX.shield(q.cx,q.cy)}
+    break;
+   case 'tajahul':{const s=Z.C.stack;let e=null;for(let j=s.length-1;j>=0;j--)if(!s[j].cancelled){e=s[j];break}
+    if(e){e.cancelled=true;if(e.k==='tajahul'&&e.target)e.target.cancelled=false}
+    Z.C.stack.push({k:'tajahul',by:i,cancelled:false,target:e});log(`${P.name} لعب «تجاهل» وألغى «${e?SP[e.k].n:'—'}»`);SND.play('trap');VFX.flash('180,120,255',.25);break}
+   case 'daam':{log(`${P.name} لعب «دعم الجماعة»`);if(P.human){Z.ui='draw2';Z.picks=[];Z.draw2=2}else{for(let n=0;n<2;n++){const x=draw(P.hand.filter(h=>h.type==='f').length<2?'f':(Math.random()<.5?'f':'s'));if(x)P.hand.push(x)}SND.play('draw2')}break}
+   case 'fadiha':{const s=O.arena[target];s.up=true;Z.flip=s.c.uid;log(`📢 ${P.name} فضح ${s.c.name} في ساحة ${O.name}`);SND.play('spy');later2(()=>{const q=VFX.rel(slotEl(opp(i),target));if(q)VFX.swirl(q.cx,q.cy)},30);break}
+   case 'khiyana':{const j=Math.random()*O.hand.length|0,x=O.hand.splice(j,1)[0];P.hand.push(x);log(`🗡 ${P.name} سرق كارت من إيد ${O.name}`);SND.play('spy');later2(()=>{const a=VFX.rel($(`.pzp[data-i="${opp(i)}"]`)),b=VFX.rel(me);if(a&&b)VFX.tracer({x:a.cx,y:a.cy},{x:b.cx,y:b.cy},{dur:.45,color:'#c792ff'})},30);break}
+  }
+ }
+ function reveal(i,k){
+  const P=Z.P[i],s=P.arena[k],att=i===Z.C.att;
+  spend(i,att?attCost(s):defCost(s));s.up=true;Z.flip=s.c.uid;
+  (att?Z.C.attackers:Z.C.defenders).push(k);
+  log(`${P.name} كشف ${s.c.name} (${att?'هجوم '+s.c.atk:'دفاع '+s.c.def})`);
+  SND.play(att?'slash':'armor');
+  if(isLeg(s.c,'moallem')){const x=draw('s');if(x){P.hand.push(x);log('المعلّم: كارت خاص مجاني')}}
+  if(isLeg(s.c,'hiba')){Z.C.noPeace=true;log('أبو الهيبة: ممنوع الصلح في الهجمة دي')}
+  if(s.c.kind==='leg'){FX().phaseWipe(s.c.name,s.c.ab,'mp');SND.play('crit');later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){VFX.beam(q.cx,q.y+q.h);VFX.burst(q.cx,q.cy,{n:40,speed:8,colors:['#fff3b0','#ffd45a','#ffffff'],grav:-.02,life:1,type:'dot'})}},300)}
+  later2(()=>{const q=VFX.rel(slotEl(i,k));if(q)FX().numPop(q.cx,q.y+20,att?`ATK +${s.c.atk}`:`DEF +${s.c.def}`,att?'att':'def')},420);
+  later2(()=>{const q=VFX.rel(slotEl(i,k));if(q){att?VFX.burst(q.cx,q.cy,{n:26,speed:6,colors:['#ff6a6a','#ffd45a','#fff'],life:.6}):VFX.shield(q.cx,q.cy)}},40);
+ }
+ function startAttack(i,k){
+  const P=Z.P[i],s=P.arena[k];P.st.att++;
+  Z.C={att:i,def:opp(i),attackers:[],defenders:[],stack:[],resp:null,defMoves:3,prio:'def',passes:0,noPeace:false};
+  Z.phase='combat';Z.ui=null;Z.sel=null;
+  FX().phaseWipe('هجمة احترام!',P.name+' بيهاجم','att');
+  reveal(i,k);
+  const r=draw('r');Z.C.resp=r;spend(i,1);SND.play('draw');
+  if(r.eib){log(`😱 «عيب!» — هجمة ${P.name} فشلت فوراً`);Z.C.revealed=true;VFX.flash('255,30,30',.45);VFX.shake(14,.4);FX().resultFx('def','عيب!','الهجمة فشلت فوراً');SND.play('out');
+   if(P.pts.length){const lost=P.pts.pop();Z.burn.r.push(lost);log(`${P.name} خسر نقطة احترام`)}
+   Z.burn.r.push(r);P.st.fail++;Z.phase='resolving';render();later2(()=>{Z.C=null;Z.phase='main';afterCombat()},1300);return}
+  log(`${P.name} سحب كارت احترام مقلوب`);
+  later2(()=>{const m=VFX.rel($('#bnMid .resp'));if(m)VFX.cardFly($('.cldeck.r'),$('#bnMid .resp'))},60);
+  later2(()=>{FX().wall();FX().camZoom(1.05,700);step()},700);
+ }
+ function act(i,fn){Z.C.passes=0;fn();Z.C.prio=Z.C.prio==='att'?'def':'att';step()}
+ function pass(i,auto){if(Z.phase!=='combat')return;Z.C.passes++;log(`${Z.P[i].name} ${auto?'ما عندوش رد':'مرّر'}`);if(Z.C.passes>=2){resolve();return}Z.C.prio=Z.C.prio==='att'?'def':'att';step()}
+ function resolve(){
+  if(Z.phase!=='combat')return;Z.phase='resolving';
+  document.querySelectorAll('#bnOppA .bnslot.ina,#bnOppA .bnslot.ind').forEach(e=>e.classList.add('clashD'));document.querySelectorAll('#bnMyA .bnslot.ina,#bnMyA .bnslot.ind').forEach(e=>e.classList.add('clashU'));SND.play('slash');FX().camZoom(1.1,430);
+  later2(resolve2,430);later2(()=>FX().camZoom(1,900),2300);
+ }
+ function resolve2(){
+  const C=Z.C,A=Z.P[C.att],D=Z.P[C.def],r=C.resp;C.revealed=true;
+  const at=attTotal(),dt=defTotal();render();
+  {const ca=[...document.querySelectorAll('.bnslot.ina .bc')].map(e=>VFX.rel(e)),cd=[...document.querySelectorAll('.bnslot.ind .bc')].map(e=>VFX.rel(e)),mq=VFX.rel($('#bnMid'));if(mq){ca.forEach(p=>{VFX.bolt({x:p.cx,y:p.cy},{x:mq.cx,y:mq.cy},'#ff8a4a',.5);cd.forEach(q=>VFX.bolt({x:p.cx,y:p.cy},{x:q.cx,y:q.cy},'#9fd4ff',.45,34,2.5))});cd.forEach(q=>VFX.bolt({x:q.cx,y:q.cy},{x:mq.cx,y:mq.cy},'#6fb2ff',.5));VFX.explosion(mq.cx,mq.cy,1.1);VFX.ring(mq.cx,mq.cy,peaceOn()?'#ffffff':at>dt?'#ff6a2a':'#3d8bff',260,.7,8);VFX.shake(16,.45)}}
+  later2(()=>{const q=VFX.rel($('#bnMid .resp'));if(q)VFX.ring(q.cx,q.cy,'#ffd45a',90,.5,4)},40);
+  if(peaceOn()){Z.piles.r.unshift(r);log(`🤝 صلح! الهجمة اتلغت وكارت الاحترام رجع تحت المجموعة`);SND.play('heal');FX().resultFx('tie','صلح!','الهجمة اتلغت وكارت الاحترام رجع للمجموعة');
+   later2(()=>{Z.C=null;Z.phase='main';afterCombat()},2200);return}
+  if(at>dt){A.pts.push(r);A.st.win++;let extra='';
+   if(C.attackers.some(k=>isLeg(A.arena[k].c,'boss'))){A.pts.push({bonus:true,v:0});extra=' + نقطة إضافية من الزعيم الكبير'}
+   log(`🏆 هجمة ${A.name} نجحت (${at} ضد ${dt}) وكسب نقطة احترام${extra}`);SND.play('win');
+   FX().resultFx('win','الهجمة نجحت!',`${A.name} كسب نقطة احترام (${at} ضد ${dt})${extra}`);VFX.flash('255,90,40',.35);later2(()=>{const m=VFX.rel($('#bnMid')),sc=VFX.rel($('#score'));if(m&&sc)VFX.tracer({x:m.cx,y:m.cy},{x:sc.cx,y:sc.cy},{dur:.7,color:'#ffd45a',onHit:()=>{VFX.burst(sc.cx,sc.cy,{n:40,speed:7,colors:['#fff3b0','#ffd45a','#ff9a2a'],life:.8});const e=$('#score');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');SND.play('pop')}})},700);
+   if(!D.human&&Math.random()<.5)later2(()=>sticker(C.def,2),900);
+   later2(()=>{burnUsed();Z.C=null;Z.phase='main';later2(afterCombat,650)},2400);return}
+  A.st.fail++;D.st.def++;log(`🛡 هجمة ${A.name} فشلت (${at} ضد ${dt})`);SND.play('armor');
+  FX().resultFx('def','الدفاع صمد!',`${at} ضد ${dt} — كارت الاحترام اتحرق`);VFX.flash('60,140,255',.35);
+  if(C.defenders.some(k=>isLeg(D.arena[k].c,'sanad'))){[draw('f'),draw('s')].forEach(x=>x&&D.hand.push(x));log('السند: الدفاع نجح، سحب كارتين')}
+  if(D.hand.some(c=>c.k==='radd')){later2(()=>{Z.phase='radd';step()},1800);return}
+  Z.burn.r.push(r);if(!A.human&&Math.random()<.4)later2(()=>sticker(C.att,1),900);
+  later2(()=>{burnUsed();Z.C=null;Z.phase='main';later2(afterCombat,650)},2400);
+ }
+ function useRadd(yes){const C=Z.C,D=Z.P[C.def];
+  if(yes){const c=D.hand.find(x=>x.k==='radd');D.hand=D.hand.filter(x=>x!==c);Z.burn.s.push(c);D.pts.push(C.resp);D.st.sp++;log(`👑 ${D.name} لعب «رد الاعتبار» وخد كارت الاحترام كنقطة`);SND.play('win');FX().resultFx('win','رد الاعتبار!',D.name+' خد كارت الاحترام كنقطة')}
+  else Z.burn.r.push(C.resp);
+  Z.phase='resolving';render();later2(()=>{Z.C=null;Z.phase='main';afterCombat()},yes?1400:200);
+ }
+ function burnUsed(){document.querySelectorAll('.bnslot.ina .bc,.bnslot.ind .bc').forEach(e=>{const q=VFX.rel(e);if(q)VFX.flames(q.cx,q.cy-30)})}
+ function afterCombat(){
+  for(const [i,P] of Z.P.entries())if(ptsCount(P)>=Z.target){endGame(i);return}
+  if(!Z.piles.r.length){endByPile();return}
+  step();
+ }
+ function endByPile(){const [a,b]=Z.P;let w=ptsCount(a)>ptsCount(b)?0:ptsCount(b)>ptsCount(a)?1:ptsVal(a)>ptsVal(b)?0:ptsVal(b)>ptsVal(a)?1:-1;log('كروت الاحترام خلصت!');endGame(w,true)}
+ function endGame(w,pile){
+  Z.over=true;Z.phase='over';FX().camZoom(1,500);render();SND.play('win');if(w>=0)VFX.confetti(true);
+  later2(()=>{const W=Z.P[w];
+   $('#endT').textContent=w<0?'تعادل!':`🏆 ${W.name} زعيم الاحترام!`;
+   $('#endP').innerHTML=`<p style="text-align:center">${pile?'كروت الاحترام خلصت — ':''}${Z.P.map(p=>`${esc(p.name)}: ${ptsCount(p)} نقاط`).join('  •  ')}</p><table class="stats"><tr><th>الزعيم</th><th>النقاط</th><th>هجمات</th><th>ناجحة</th><th>دفاعات صامدة</th><th>كروت خاصة</th></tr>${Z.P.map(p=>`<tr class="${p===W?'top':''}"><td>${esc(p.name)}</td><td>${ptsCount(p)}</td><td>${p.st.att}</td><td>${p.st.win}</td><td>${p.st.def}</td><td>${p.st.sp}</td></tr>`).join('')}</table>`;
+   $('#endGo').textContent='ماتش جديد';$('#endGo').dataset.a='menu';$('#ovEnd').classList.add('show')},1400);
+ }
+ /* ---- bot ---- */
+ const fScore=c=>c?Math.max(c.atk,c.def)+(c.kind==='leg'?2:0):0;
+ function bot(i){
+  if(!active||Z.over)return;const P=Z.P[i],O=Z.P[opp(i)],D=cfg.diff;
+  if(Z.phase==='setup'){
+   for(let n=0;n<3;n++){const hf=P.hand.filter(c=>c.type==='f'&&c.kind!=='leg').sort((a,b)=>fScore(b)-fScore(a))[0];if(!hf)break;
+    const low=P.arena.map((s,k)=>({s,k})).sort((a,b)=>fScore(a.s.c)-fScore(b.s.c))[0];if(fScore(hf)>fScore(low.s.c))swapIn(i,hf,low.k);else break}
+   log(`${P.name} جاهز`);setupDone();return}
+  if(Z.phase==='draw'){const nf=P.hand.filter(c=>c.type==='f').length;['f',nf<2?'f':(Math.random()<.5?'f':'s')].forEach(k=>{drawTurn(k)});Z.phase='main';render();later2(step,400);return}
+  if(Z.phase==='radd'){useRadd(true);return}
+  if(Z.phase==='main'){
+   const prep=prepMove(i);
+   if(canAttack(i)&&!(Z.moves===3&&prep&&Math.random()<(D==='easy'?.3:.6))){const best=attackSlots(i).sort((a,b)=>b.s.c.atk-a.s.c.atk+(b.s.c.kind==='leg')-(a.s.c.kind==='leg'))[0];startAttack(i,best.k);return}
+   if(prep&&Z.moves>=1){prep();render();later2(step,500);return}
+   endTurn();return}
+  if(Z.phase==='combat'){
+   const C=Z.C,easy=D==='easy'&&Math.random()<.35;
+   const has=k=>P.hand.find(c=>c.k===k&&canPlay(i,c));
+   const lastActive=activeStack().slice(-1)[0];
+   if(i===C.att){
+    if(peaceOn()&&has('tajahul'))return act(i,()=>playSpecial(i,has('tajahul')));
+    if(!easy&&attTotal()<=defTotal()){
+     const ss=P.arena.map((s,k)=>({s,k})).filter(({s})=>eligible(i,s)).sort((a,b)=>b.s.c.atk-a.s.c.atk)[0];
+     if(ss)return act(i,()=>reveal(i,ss.k));
+     if(has('tahzeeq'))return act(i,()=>playSpecial(i,has('tahzeeq')));
+     if(lastActive&&lastActive.k==='thabat'&&has('tajahul'))return act(i,()=>playSpecial(i,has('tajahul')));
+    }
+    return pass(i);
+   }
+   const known=attFighters()+attBoost(),rv=hakimIn(i)?C.resp.v:(D==='hard'?3:2.6),est=known+rv,dt=defTotal();
+   if(!easy&&est>dt){
+    const free=P.arena.map((s,k)=>({s,k})).find(({s})=>eligible(i,s)&&isLeg(s.c,'old'));if(free)return act(i,()=>reveal(i,free.k));
+    if(lastActive&&lastActive.k==='tahzeeq'&&has('tajahul')&&est-2<=dt)return act(i,()=>playSpecial(i,has('tajahul')));
+    const ss=P.arena.map((s,k)=>({s,k})).filter(({s})=>eligible(i,s)).sort((a,b)=>b.s.c.def-a.s.c.def)[0];
+    if(ss&&(movesOf(i)>1||!has('sulh')||est-dt<4))return act(i,()=>reveal(i,ss.k));
+    if(has('thabat')&&est-dt<=2)return act(i,()=>playSpecial(i,has('thabat')));
+    if(has('sulh')&&(est-dt>=2||!hakimIn(i)))return act(i,()=>playSpecial(i,has('sulh')));
+    if(has('thabat'))return act(i,()=>playSpecial(i,has('thabat')));
+   }
+   return pass(i);
+  }
+ }
+ function prepMove(i){
+  const P=Z.P[i],O=Z.P[opp(i)],hf=P.hand.filter(c=>c.type==='f'&&c.kind!=='leg').sort((a,b)=>fScore(b)-fScore(a))[0];
+  const leg=P.hand.find(c=>c.kind==='leg'),up=P.arena.findIndex(s=>s.up);
+  if(up>=0&&leg&&P.hand.length>=3)return()=>{const burn=P.hand.filter(c=>c!==leg).sort((a,b)=>(a.type==='s'?3:fScore(a))-(b.type==='s'?3:fScore(b))).slice(0,2).map(c=>c.uid);swapIn(i,leg,up,burn)};
+  if(up>=0&&hf)return()=>swapIn(i,hf,up);
+  const weak=P.arena.map((s,k)=>({s,k})).filter(({s})=>!s.up).sort((a,b)=>fScore(a.s.c)-fScore(b.s.c))[0];
+  if(weak&&hf&&fScore(hf)-fScore(weak.s.c)>=2)return()=>swapIn(i,hf,weak.k);
+  const sp=k=>P.hand.find(c=>c.k===k&&canPlay(i,c));
+  if(sp('fadiha')&&Math.random()<.5){const t=O.arena.map((s,k)=>({s,k})).filter(({s})=>s.c&&!s.up);return()=>playSpecial(i,sp('fadiha'),t[Math.random()*t.length|0].k)}
+  if(sp('khiyana')&&O.hand.length>=2)return()=>playSpecial(i,sp('khiyana'));
+  if(sp('daam')&&P.hand.length<=4)return()=>playSpecial(i,sp('daam'));
+  return null;
+ }
+ /* ---- render ---- */
+ const slotEl=(o,k)=>$(`.bnslot[data-o="${o}"][data-i="${k}"]`);
+ function cHTML(c,o={}){
+  const at=o.attr||'';
+  if(o.back)return `<div class="bc back rwb ${o.pick?'pick':''}" ${at}>${FX().LAUREL}<span>RW</span></div>`;
+  const fl=Z.flip===c.uid?'flip3d':'';
+  if(c.type==='f')return `<div class="bc f rwc k-${c.kind} ${o.down?'down':''} ${o.sel?'sel':''} ${o.pick?'pick':''} ${fl}" data-u="${c.uid}" ${at}><div class="art"><img src="${ART[c.art]}" alt=""></div><span class="rw">RW</span><span class="tg">${KN[c.kind]}</span>${c.atk?`<span class="ba a"><small>ATK</small>${c.atk}</span>`:''}${c.def?`<span class="ba d"><small>DEF</small>${c.def}</span>`:''}<div class="nm">${c.name}</div>${c.kind==='leg'?'<span class="holo"></span>':''}<span class="gl"></span>${o.down?'<span class="dn">مقلوب</span>':''}</div>`;
+  if(c.type==='s')return `<div class="bc s rwc ${o.sel?'sel':''} ${o.pick?'pick':''}" data-u="${c.uid}" ${at}><div class="ic"><svg viewBox="0 0 100 100" fill="#ffd45a" aria-hidden="true">${SIC[c.k]}</svg></div><span class="rw">RW</span><span class="tg">خاص</span><div class="tx">${SP[c.k].t}</div><div class="nm">${SP[c.k].n}</div><span class="gl"></span></div>`;
+  return `<div class="bc r ${c.eib?'eib':''}" ${at}><b>${c.eib?'عيب!':'+'+c.v}</b><div class="nm">${c.eib?'الهجمة تفشل':'احترام'}</div></div>`;
+ }
+ function mvOf(i){return Z.C&&(i===Z.C.att||i===Z.C.def)?movesOf(i):(Z.cur===i&&Z.phase==='main'?Z.moves:null)}
+ function pips(i){const mv=mvOf(i);return mv!=null?`<div class="mvp">${[0,1,2].map(n=>`<i class="${n<mv?'on':''}"></i>`).join('')}</div>`:''}
+ function render(){
+  if(!Z)return;const prevR=new Map();document.querySelectorAll('#pz .bc[data-u]').forEach(e=>prevR.set(e.dataset.u,e.getBoundingClientRect()));const v=Z.view,o=opp(v),a=actor(),me=Z.P[v],O=Z.P[o],myAct=a===v&&me.human&&!Z.over;
+  const C=Z.C,combat=(Z.phase==='combat'||Z.phase==='resolving'||Z.phase==='radd')&&C;
+  // arenas
+  const slotHTML=(i,k)=>{const s=Z.P[i].arena[k];if(!s.c)return `<div class="slotE bnslot" data-a="bnslot" data-o="${i}" data-i="${k}"></div>`;
+   const mine=i===v;let pick=false;
+   if(myAct){if(Z.ui==='swap'&&mine)pick=true;else if(Z.ui==='attPick'&&mine)pick=!s.up&&s.c.atk>0&&Z.moves>=attCost(s)+1;else if(Z.ui==='scandal'&&!mine)pick=!s.up;else if(!Z.ui&&combat&&mine)pick=eligible(i,s)}
+   const inA=combat&&i===C.att&&C.attackers.includes(k),inD=combat&&i===C.def&&C.defenders.includes(k),inC=inA||inD;
+   return `<div class="bnslot ${inA?'ina':''} ${inD?'ind':''} ${s.up?'used':''}" data-a="bnslot" data-o="${i}" data-i="${k}">${(s.up||mine)?cHTML(s.c,{down:!s.up,pick}):cHTML(s.c,{back:1,pick})}${s.up&&!inC?'<span class="spent">مكشوف</span>':''}</div>`};
+  $('#bnOppA').innerHTML=[0,1,2,3,4].map(k=>slotHTML(o,k)).join('');
+  $('#bnMyA').innerHTML=[0,1,2,3,4].map(k=>slotHTML(v,k)).join('');
+  // hand
+  const hand=me.hand;
+  $('#bnHand').style.setProperty('--m',(hand.length>6?Math.max(-100,(880-138*hand.length)/(hand.length-1)):16)+'px');
+  $('#bnHand').innerHTML=hand.map(c=>{const pk=Z.ui==='burn'&&Z.picks.includes(c.uid);return cHTML(c,{sel:Z.sel===c.uid||pk,attr:'data-a="bnhand"'})}).join('');
+  // panels
+  const on=i=>actor()===i&&!Z.over;
+  $('#bnOpp').innerHTML=`<div class="pzp clo ${on(o)?'cur':''}" data-i="${o}"><img src="${O.av}" alt="${esc(O.name)}"><span class="cn">${esc(O.name)}${O.human?'':' 🤖'}</span>${on(o)&&!O.human?'<div class="think"><i></i><i></i><i></i></div>':''}${pips(o)}</div>
+   <div id="clTray">${O.hand.slice(0,8).map(()=>'<div class="mb"><i>★</i></div>').join('')}</div><div class="clCnt o">🂠 ${O.hand.length}</div>`;
+  $('#bnMe').innerHTML=`<div class="pzp clm ${on(v)?'cur':''}" data-i="${v}"><img src="${me.av}" alt="${esc(me.name)}"><span class="cn">${esc(me.name)}</span>${pips(v)}</div><div class="clCnt m">🂠 ${me.hand.length}</div>`;
+  // piles
+  const canPile=myAct&&((Z.phase==='draw'&&Z.cur===v)||Z.ui==='draw2');
+  $('#bnPiles').innerHTML=`<button class="cldeck f ${canPile?'glow':''}" data-a="bnpile" data-k="f" ${canPile?'':'disabled'}><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22a13 13 0 1 1 0 26a13 13 0 1 1 0-26zM26 80c2-16 12-26 24-26s22 10 24 26z" fill="#0b1830" stroke="#7db8ff" stroke-width="2"/></svg><b>مقاتلين</b><em>${Z.piles.f.length}</em></button>
+   <button class="cldeck s ${canPile?'glow':''}" data-a="bnpile" data-k="s" ${canPile?'':'disabled'}><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M58 10L26 56h22l-8 34 34-46H52z" fill="#e3b8ff" stroke="#fff" stroke-width="2"/></svg><b>خاصة</b><em>${Z.piles.s.length}</em></button>
+   <div class="cldeck r"><b>احترام</b><em>${Z.piles.r.length}</em></div>
+   <div id="clTrash"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z"/></svg><b>الكروت المحروقة</b><em>${Z.burn.f.length+Z.burn.s.length+Z.burn.r.length}</em></div>`;
+  // middle
+  let mid='';
+  const SW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l8 8M3 4l2-1 8 8-2 2zM20 3l-8 8M21 4l-2-1-8 8 2 2zM5 17l2 2-3 3-2-2zM19 17l-2 2 3 3 2-2z" fill="#ffd45a" stroke="#ffd45a" stroke-width="1.6"/></svg>',SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#3d8bff" stroke="#fff" stroke-width="1.5"/></svg>';
+  if(C){const showR=C.revealed||v===C.att||(v===C.def&&hakimIn(C.def));const known=attFighters()+attBoost();
+   const atShown=C.resp?(showR?attTotal():`${known}+؟`):known;
+   mid=`<div class="side att" title="هجوم ${esc(Z.P[C.att].name)}">${SW}<small>هجوم</small><b>${atShown}</b></div>
+   <div class="resp">${C.resp?(showR?cHTML(C.resp):cHTML(C.resp,{back:1})):''}</div>
+   <div class="side def" title="دفاع ${esc(Z.P[C.def].name)}"><b>${defTotal()}</b><small>دفاع</small>${SH}</div>
+   <div class="stack">${C.stack.map(e=>`<span class="${e.cancelled?'x':''} b${e.by===C.att?'a':'d'}">${SP[e.k].n}</span>`).join('')}${C.noPeace?'<span class="x">صلح ممنوع</span>':''}${jabalIn()&&activeStack().some(e=>e.k==='tahzeeq')?'<span class="x">الجبل لغى التهزيق</span>':''}${C.resp&&!C.revealed&&showR&&v===C.def?'<span>الحكيم شاف كارت الاحترام</span>':''}</div>`}
+  else mid=`<div class="side att">${SW}<small>هجوم</small><b>0</b></div><div class="crown">♛</div><div class="side def"><b>0</b><small>دفاع</small>${SH}</div>`;
+  $('#bnMid').innerHTML=mid;
+  // hint + bar + buttons
+  let hint='',btns='',bar='';
+  if(Z.over)hint='انتهى الماتش';
+  else if(a==null)hint='حساب الهجوم والدفاع...';
+  else if(!myAct)hint=`${esc(Z.P[a].name)} ${Z.phase==='combat'&&a===C.def?'بيدافع...':'بيفكر...'}`;
+  else if(Z.ui==='burn')hint=`اختر ${2-Z.picks.length} كارت من إيدك لحرقهم عشان تنزّل الأسطورة`;
+  else if(Z.ui==='swap')hint='اختر مكان في ساحتك: المقلوب يرجع لإيدك، والمكشوف يتحرق';
+  else if(Z.ui==='attPick')hint='اختر مقاتل مقلوب فيه هجوم عشان تكشفه وتبدأ الهجمة';
+  else if(Z.ui==='scandal')hint='اختر مقاتل مقلوب في ساحة خصمك عشان تفضحه';
+  else if(Z.ui==='draw2')hint=`اسحب ${Z.draw2} كارت من مجموعة المقاتلين أو الخاصة`;
+  else if(Z.phase==='setup')hint='اختر مقاتل من إيدك ثم «تبديل» ثم مكانه في الساحة — وبعدين «ابدأ الماتش»';
+  else if(Z.phase==='draw')hint=`اسحب ${2-Z.drawn} كارت من مجموعة المقاتلين أو الكروت الخاصة`;
+  else if(Z.phase==='main')hint=`عندك ${Z.moves} حركات: تبديل (1) • كارت خاص (1) • هجمة احترام (2)`;
+  else if(Z.phase==='combat')hint=v===C.def?`اتهاجمت! اكشف مدافعين (المضيئين) أو العب كارت خاص — عندك ${C.defMoves} حركات`:`خصمك رد! اكشف مهاجم كمان أو العب كارت خاص — عندك ${Z.moves} حركات`;
+  else if(Z.phase==='radd')hint='هجمة خصمك فشلت! تستخدم «رد الاعتبار» وتاخد كارت الاحترام كنقطة؟';
+  if(myAct){
+   if(Z.ui)btns=`<button class="end" data-a="bncancel">إلغاء</button>`;
+   else if(Z.phase==='setup')btns=`<button data-a="bnready">ابدأ الماتش</button>`;
+   else if(Z.phase==='main')btns=`<button data-a="bnatk" ${canAttack(v)?'':'disabled'}>هجمة احترام</button><button class="end" data-a="bnend">إنهاء الدور</button>`;
+   else if(Z.phase==='combat')btns=`<button class="end" data-a="bnpass">تمرير</button>`;
+   else if(Z.phase==='radd')btns=`<button data-a="bnradd">رد الاعتبار</button><button class="end" data-a="bnnoradd">لا</button>`;
+   const sel=hand.find(c=>c.uid===Z.sel);
+   if(sel&&!Z.ui){
+    if(sel.type==='f'){const ok=Z.phase==='setup'?sel.kind!=='leg':(Z.phase==='main'&&Z.moves>=1&&(sel.kind!=='leg'||hand.length>=3));
+     bar=`<p>${sel.name}${sel.atk?' • هجوم '+sel.atk:''}${sel.def?' • دفاع '+sel.def:''}${sel.ab?' — '+sel.ab:''}${sel.kind==='leg'&&Z.phase!=='setup'?' (تحتاج حرق كارتين)':''}</p><button data-a="bnswap" ${ok?'':'disabled'}>تبديل</button>`}
+    else bar=`<p>${SP[sel.k].n}: ${SP[sel.k].t}</p><button data-a="bnplay" ${canPlay(v,sel)?'':'disabled'}>العب</button>`;
+    bar+=`<button class="g" data-a="bncancel">إلغاء</button>`;
+   }
+  }
+  $('#bnHint').textContent=hint;$('#bnActs').innerHTML=btns;
+  $('#bnBar').innerHTML=bar;$('#bnBar').style.display=bar?'flex':'none';
+  $('#score').innerHTML=`<span class="clsc" title="${esc(me.name)} — ${esc(O.name)} • أول من يجمع ${Z.target}">${ptsCount(me)} — ${ptsCount(O)}</span>`;
+  st.dataset.ph=Z.over?'':Z.phase==='combat'&&C?(C.prio==='att'?'attack':'defend'):Z.phase;
+  Z.flip=null;
+  if(prevR.size){const k=st.getBoundingClientRect().width/1600;document.querySelectorAll('#pz .bc[data-u]').forEach(e=>{const r0=prevR.get(e.dataset.u);if(!r0)return;const r=e.getBoundingClientRect(),dx=(r0.left-r.left)/k,dy=(r0.top-r.top)/k;if(Math.abs(dx)+Math.abs(dy)<6)return;e.animate([{transform:`translate(${dx}px,${dy}px) scale(${(r0.width/r.width).toFixed(3)})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+ }
+ /* ---- input ---- */
+ function act2(a,ds){
+  if(!active||!Z||Z.over)return;const v=Z.view,me=Z.P[v];
+  if(actor()!==v||!me.human)return;
+  const sel=me.hand.find(c=>c.uid===Z.sel);
+  switch(a){
+   case 'bnhand':{const u=+ds.u;if(Z.ui==='burn'){if(u===Z.pend.card.uid)return;const j=Z.picks.indexOf(u);j>=0?Z.picks.splice(j,1):Z.picks.push(u);
+     if(Z.picks.length===2){const p=Z.pend;Z.ui=null;swapIn(v,p.card,p.k,Z.picks.slice());Z.picks=[];Z.sel=null}render();return}
+    if(Z.ui)return;Z.sel=Z.sel===u?null:u;SND.play('click');render();return}
+   case 'bncancel':Z.ui=null;Z.sel=null;Z.picks=[];render();return;
+   case 'bnswap':if(sel&&sel.type==='f'){Z.ui='swap';render()}return;
+   case 'bnplay':if(!sel||!canPlay(v,sel))return;
+    if(sel.k==='fadiha'){Z.ui='scandal';Z.pendSp=sel;render();return}
+    if(Z.phase==='combat')act(v,()=>playSpecial(v,sel));else{playSpecial(v,sel);Z.sel=null;render()}
+    return;
+   case 'bnatk':if(canAttack(v)){Z.ui='attPick';Z.sel=null;render()}return;
+   case 'bnend':if(Z.phase==='main')endTurn();return;
+   case 'bnpass':if(Z.phase==='combat')pass(v);return;
+   case 'bnready':if(Z.phase==='setup'){Z.sel=null;Z.ui=null;log(`${me.name} جاهز`);setupDone()}return;
+   case 'bnradd':if(Z.phase==='radd')useRadd(true);return;
+   case 'bnnoradd':if(Z.phase==='radd')useRadd(false);return;
+   case 'bnpile':{const k=ds.k;if(k!=='f'&&k!=='s')return;
+    if(Z.ui==='draw2'){const x=draw(k);if(x){me.hand.push(x);SND.play('draw');VFX.cardFly($(`.cldeck[data-k="${k}"]`),$('#bnHand'))}Z.draw2--;if(Z.draw2<=0||(!Z.piles.f.length&&!Z.piles.s.length)){Z.ui=null;if(Z.phase==='combat'){Z.C.passes=0;Z.C.prio=Z.C.prio==='att'?'def':'att';step();return}}render();return}
+    if(Z.phase==='draw'&&Z.cur===v){drawTurn(k);render()}return}
+   case 'bnslot':{const o=+ds.o,k=+ds.i,s=Z.P[o].arena[k];
+    if(Z.ui==='swap'&&o===v&&sel){if(sel.kind==='leg'&&Z.phase!=='setup'){Z.pend={card:sel,k};Z.ui='burn';Z.picks=[];render();return}
+     Z.ui=null;Z.sel=null;swapIn(v,sel,k);render();return}
+    if(Z.ui==='attPick'&&o===v&&s.c&&!s.up&&s.c.atk>0&&Z.moves>=attCost(s)+1){startAttack(v,k);return}
+    if(Z.ui==='scandal'&&o!==v&&s.c&&!s.up){const c=Z.pendSp;Z.ui=null;Z.sel=null;if(Z.phase==='combat')act(v,()=>playSpecial(v,c,k));else{playSpecial(v,c,k);render()}return}
+    if(!Z.ui&&Z.phase==='combat'&&o===v&&eligible(v,s)){act(v,()=>reveal(v,k));return}
+    return}
+  }
+ }
+ function detail(u){if(!Z)return null;const v=Z.view;const pools=[Z.P[v].hand,Z.P[v].arena.map(s=>s.c),Z.P[opp(v)].arena.filter(s=>s.up).map(s=>s.c)];for(const p of pools)for(const c of p)if(c&&c.uid===u)return c;return null}
+ st.addEventListener('contextmenu',e=>{const el=e.target.closest('.bc[data-u]');if(!el||!active)return;e.preventDefault();showDetail(+el.dataset.u)});
+ let lp=null;st.addEventListener('pointerdown',e=>{const el=e.target.closest('.bc[data-u]');if(!el||!active)return;clearTimeout(lp);lp=setTimeout(()=>{lpFired=true;showDetail(+el.dataset.u)},550)});
+ ['pointerup','pointerleave','pointercancel'].forEach(n=>st.addEventListener(n,()=>clearTimeout(lp)));
+ function showDetail(u){const c=detail(u);if(!c)return;SND.play('click');
+  $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.type==='f'?c.name:SP[c.k].n;
+  $('#cardD').innerHTML=c.type==='f'?`<b>${KN[c.kind]}</b>${c.atk?' — هجوم '+c.atk:''}${c.def?' — دفاع '+c.def:''}${c.kind==='all'?'<br>ينفع يتكشف في الهجوم أو الدفاع بقيمة 2':''}${c.ab?'<br>✦ '+c.ab:''}`:`<b>كارت خاص</b> — ${SP[c.k].t}`;
+  $('#ovCard').classList.add('show')}
+ return{start,stop,halt,ready,act:act2,isBot:i=>!!(Z&&Z.P[i]&&!Z.P[i].human),get active(){return active},who(){return Z?Z.view:0},hist(){return Z?Z.hist:[]}};
+})();
 /* ---------- المواجهة 1×1 (قانون اللعبة من الفيديو) ---------- */
 const CL=(()=>{
  const CH=[
@@ -754,8 +1177,8 @@ const CL=(()=>{
    },700);
   },2600);
  }
- function intro(){const d=document.createElement('div');d.className='clintro';const [a,b]=Q.P;
-  d.innerHTML=`<i class="bar t"></i><i class="bar b"></i><div class="lg">RESPECT WAR</div><div class="vsrow"><div class="pl l"><img src="${a.av}" alt=""><span></span></div><b>VS</b><div class="pl r"><img src="${b.av}" alt=""><span></span></div></div><div class="sub">المواجهة • أول من يوصل ${Q.target} نقاط</div>`;
+ function intro(a,b,sub){if(!a){[a,b]=Q.P;sub=`المواجهة • أول من يوصل ${Q.target} نقاط`}const d=document.createElement('div');d.className='clintro';
+  d.innerHTML=`<i class="bar t"></i><i class="bar b"></i><div class="lg">RESPECT WAR</div><div class="vsrow"><div class="pl l"><img src="${a.av}" alt=""><span></span></div><b>VS</b><div class="pl r"><img src="${b.av}" alt=""><span></span></div></div><div class="sub"></div>`;d.querySelector('.sub').textContent=sub;
   d.querySelector('.l span').textContent=a.name;d.querySelector('.r span').textContent=b.name;$('#fx').appendChild(d);
   SND.play('turn');later2(()=>{SND.play('crit');VFX.shake(12,.35);const q=VFX.rel(d.querySelector('.vsrow b'));if(q){VFX.burst(q.cx,q.cy,{n:70,speed:11,colors:['#ff5a5a','#5aa8ff','#ffd45a','#fff'],life:.9});VFX.ring(q.cx,q.cy,'#ffd45a',200,.6,6)}},900);
   setTimeout(()=>d.remove(),2600)}
@@ -861,12 +1284,12 @@ const CL=(()=>{
  st.addEventListener('contextmenu',e=>{const el=e.target.closest('.bc[data-u]');if(!el||!active)return;e.preventDefault();const c=detail(+el.dataset.u);if(!c)return;
   $('#cardBig').innerHTML=`<div style="transform:scale(1.7)">${cHTML(c)}</div>`;$('#cardN').textContent=c.name;
   $('#cardD').innerHTML=`<b>${c.type==='f'?'شخصية':'أكشن'} — ${c.tag||''}</b><br>ATK ${c.atk} • DEF ${c.def}<br>في الهجوم يتحسب ATK، وفي الدفاع يتحسب DEF`;$('#ovCard').classList.add('show')});
- return{start,stop,halt,ready,act,isBot:i=>!!(Q&&Q.P[i]&&!Q.P[i].human),get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
+ return{fx:{skyline,intro,phaseWipe,token,wall,resultFx,numPop,camZoom,LAUREL},start,stop,halt,ready,act,isBot:i=>!!(Q&&Q.P[i]&&!Q.P[i].human),get active(){return active},who(){return Q?Q.view:0},hist(){return Q?Q.hist:[]}};
 })();
 st.addEventListener('pointermove',e=>{if(!st.classList.contains('cl'))return;const r=st.getBoundingClientRect(),k=r.width/1600;st.style.setProperty('--mx',((e.clientX-r.left)/k)+'px');st.style.setProperty('--my',((e.clientY-r.top)/k)+'px');
  const c=e.target.closest('#bnHand .bc,#bnMyA .bc,#bnOppA .bc:not(.back)');if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
  c.style.setProperty('--ry',((px-.5)*22)+'deg');c.style.setProperty('--rx',((.5-py)*18)+'deg');c.style.setProperty('--gx',(px*100)+'%');c.style.setProperty('--gy',(py*100)+'%')});
-const XM=()=>CL.active?CL:null;
+const XM=()=>PZ.active?PZ:CL.active?CL:null;
 /* ---------- input ---------- */
 function setupUI(){
  $('#opts').innerHTML=OPTS.map(([k,l,vs])=>`<div class="opt"><span>${l}</span><div class="seg">${vs.map(([v,t])=>`<button class="${cfg[k]==v?'on':''}" data-a="opt" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('');
@@ -877,6 +1300,8 @@ st.addEventListener('click',e=>{
  const el=e.target.closest('[data-a]');if(!el)return;
  const a=el.dataset.a;
  SND.init();
+ if(lpFired){lpFired=false;return}
+ if(PZ.active&&a.startsWith('bn')){if(a!=='bnhand'&&a!=='bnslot'&&a!=='bnpile')SND.play('click');PZ.act(a,el.dataset);return}
  if(CL.active&&a.startsWith('cl')&&!['closeLog','closeCard','closeHelp','closeSnd'].includes(a)){if(a!=='clhand'&&a!=='clslot')SND.play('click');CL.act(a,el.dataset);return}
  if(a==='mus'||a==='sfx'){$('#sndPanel').classList.toggle('show');audioUI();return}
  if(a==='togMus'){SND.setMusic(!SND.music);audioUI();return}
@@ -889,8 +1314,8 @@ st.addEventListener('click',e=>{
  if(a==='closeLog'){$('#ovLog').classList.remove('show');return}
  if(a==='closeCard'){$('#ovCard').classList.remove('show');return}
  if(a==='type'){const s=cfg.seats[el.dataset.v];s.h=s.h?0:1;saveCfg();setupUI();return}
- if(a==='start'){if(!cfg.seats.some(s=>s.h))cfg.seats[0].h=1;saveCfg();$('#ovSetup').classList.remove('show');CL.stop();CL.start();return}
- if(a==='menu'){$('#ovEnd').classList.remove('show');CL.halt();setupUI();$('#ovSetup').classList.add('show');return}
+ if(a==='start'){if(!cfg.seats.some(s=>s.h))cfg.seats[0].h=1;saveCfg();$('#ovSetup').classList.remove('show');CL.stop();PZ.stop();PZ.start();return}
+ if(a==='menu'){$('#ovEnd').classList.remove('show');CL.halt();PZ.halt();setupUI();$('#ovSetup').classList.add('show');return}
  if(a==='help'){$('#ovHelp').classList.add('show');return}
  if(a==='closeHelp'){$('#ovHelp').classList.remove('show');return}
  if(a==='stk'&&XM()){const v=+el.dataset.v,who=XM().who(),bi=1-who;
