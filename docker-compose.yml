@@ -1,0 +1,6 @@
+services:
+  respect-war:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
