@@ -2,5 +2,5 @@ services:
   respect-war:
     build: .
     restart: unless-stopped
-    ports:
-      - "8080:80"
+    expose:
+      - "80"

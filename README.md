@@ -9,7 +9,7 @@
 | `index.html` | اللعبة كاملة (الصور والأصوات مدمجة داخلها) |
 | `Dockerfile` | صورة Nginx خفيفة تخدم اللعبة على المنفذ 80 |
 | `nginx.conf` | ضغط gzip، رؤوس أمان، ومسار فحص الصحة `/healthz` |
-| `docker-compose.yml` | للتجربة على جهازك أو للنشر بطريقة Docker Compose |
+| `docker-compose.yml` | للنشر بطريقة Docker Compose في Coolify (بدون حجز منافذ) |
 
 ## الخطوة 1: ارفع المجلد إلى GitHub
 
@@ -57,10 +57,13 @@ git push -u origin main
 ## تجربة محلية قبل النشر
 
 ```bash
-docker compose up --build
+docker build -t respect-war .
+docker run --rm -p 8081:80 respect-war
 ```
 
-ثم افتح `http://localhost:8080`
+ثم افتح `http://localhost:8081`
+
+> ملاحظة: ملف `docker-compose.yml` لا يحجز أي منفذ على الخادم عمداً، لأن بروكسي Coolify هو من يوجّه النطاق إلى الحاوية على المنفذ 80. حجز منفذ مثل 8080 يسبب خطأ «port is already allocated».
 
 ## ملاحظات
 
